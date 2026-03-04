@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Residents | NestUP Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { maroon: '#A34A4A', sage: '#7D9D74', yellow: '#F9E076', blue: '#90CAF9', cream: '#F7F4F0' }
+                    },
+                    borderRadius: { 'sm': '12px', 'md': '24px', 'lg': '40px' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .tab-btn.active {
+            color: var(--brand-maroon);
+            border-bottom: 2px solid var(--brand-maroon);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream text-[#2D2D2D] font-sans antialiased flex">
+    <!-- Hardcoded Admin Sidebar -->
+    <aside class="w-64 h-screen bg-[#2D2D2D] text-white flex flex-col fixed left-0 top-0 z-50">
+        <div class="p-8 flex items-center gap-2">
+            <div
+                class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold text-lg">
+                N</div>
+            <span class="text-xl font-bold tracking-tight uppercase">NestUP Admin</span>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="admin-dashboard.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="admin.html"
+                class="nav-link active flex items-center gap-3 px-4 py-3 rounded-sm font-bold transition-all">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                Registrar
+            </a>
+            <a href="users.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                    </path>
+                </svg>
+                Users
+            </a>
+            <a href="occupancy.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+                Room Matrix
+            </a>
+            <a href="add-dorm.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Manage Dorms
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-white/5">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-maroon flex items-center justify-center font-bold">RR</div>
+                <div>
+                    <h4 class="text-sm font-bold">Reginald R.</h4>
+                    <p class="text-xs text-white/40 font-medium">System Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-64 flex-1 p-8">
+        <!-- Review Modal -->
+        <div id="reviewModal" class="modal-overlay">
+            <div class="card bg-white w-full max-w-2xl p-0 overflow-hidden animate-in fade-in zoom-in duration-200">
+                <div class="p-6 border-b border-black/5 flex justify-between items-center bg-gray-50">
+                    <h3 class="text-xl font-bold uppercase tracking-tight">Record Verification</h3>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-black">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div class="flex items-start gap-8 mb-8">
+                        <div class="w-24 h-24 bg-brand-cream rounded-md flex items-center justify-center font-bold text-3xl text-brand-maroon border border-brand-maroon/10"
+                            id="modalInitials">AM</div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h2 class="text-2xl font-bold mb-1" id="studentName">Athalia Marfil</h2>
+                                    <p class="text-xs font-black text-gray-400 uppercase tracking-widest"
+                                        id="studentID">2021-45678</p>
+                                </div>
+                                <span
+                                    class="px-3 py-1 bg-brand-yellow/20 text-yellow-700 text-[10px] font-black uppercase tracking-widest rounded-full"
+                                    id="statusBadge">Pending</span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Lease
+                                        Phase</p>
+                                    <p class="text-sm font-bold text-brand-maroon">Sem 1, 2026</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Academic
+                                        Rank</p>
+                                    <p class="text-sm font-bold">Sophomore</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div id="docSection">
+                            <h4
+                                class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] border-b border-black/5 pb-2 mb-4">
+                                Registration Documents</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div
+                                    class="p-4 border border-black/5 rounded-sm flex items-center justify-between hover:bg-brand-cream/30 transition-all cursor-pointer group">
+                                    <div class="flex items-center gap-3">
+                                        <svg class="w-5 h-5 text-gray-400 group-hover:text-brand-maroon"
+                                            fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z">
+                                            </path>
+                                        </svg>
+                                        <span class="text-sm font-bold">Form 5.pdf</span>
+                                    </div>
+                                    <svg class="w-4 h-4 text-brand-maroon" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex gap-4">
+                        <button onclick="closeModal()"
+                            class="flex-1 py-4 bg-gray-100 text-gray-500 rounded-sm font-bold hover:bg-gray-200 transition-all uppercase text-xs tracking-widest">Return</button>
+                        <button id="mainActionBtn" onclick="alert('Action Confirmed'); closeModal();"
+                            class="flex-[2] btn-primary py-4 text-lg bg-brand-sage shadow-xl">Approve & Verify</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-black uppercase tracking-tight">Registrar</h1>
+                <p class="text-gray-500 font-medium text-sm">Managing <span class="text-brand-maroon font-bold">Global
+                        Database</span>.</p>
+            </div>
+        </header>
+
+        <div class="flex gap-8 mb-8 border-b border-black/5">
+            <button onclick="switchTab('apps')" id="appsTabBtn"
+                class="tab-btn px-2 py-4 font-bold text-xs tracking-[0.2em] uppercase active transition-all">Applications</button>
+            <button onclick="switchTab('residents')" id="residentsTabBtn"
+                class="tab-btn px-2 py-4 font-bold text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-brand-maroon transition-all">Residents</button>
+        </div>
+
+        <div id="appsContent" class="tab-content active animate-in fade-in duration-300">
+            <div class="card bg-white p-0 overflow-hidden border border-black/5 shadow-xl shadow-black/5">
+                <table class="w-full text-left">
+                    <thead
+                        class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] border-b border-black/10">
+                        <tr>
+                            <th class="px-8 py-5">Applicant</th>
+                            <th class="px-8 py-5">Student Number</th>
+                            <th class="px-8 py-5">Submission</th>
+                            <th class="px-8 py-5">Status</th>
+                            <th class="px-8 py-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50 text-sm">
+                        <tr class="hover:bg-brand-cream/20 transition-all cursor-pointer group"
+                            onclick="openModal('Athalia Marfil', '2021-45678', 'AM', 'Pending', 'pending')">
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-cream flex items-center justify-center font-bold text-brand-maroon border border-brand-maroon/10">
+                                        AM</div>
+                                    <h5 class="font-bold">Athalia Marfil</h5>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 font-mono font-bold tracking-tight">2021-45678</td>
+                            <td class="px-8 py-6 text-gray-400 font-bold uppercase text-[10px]">Aug 24, 2026</td>
+                            <td class="px-8 py-6">
+                                <span
+                                    class="px-3 py-1 bg-brand-yellow/20 text-yellow-700 text-[10px] font-black tracking-widest rounded-full">PENDING</span>
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <button
+                                    class="bg-brand-maroon text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-sm shadow-lg shadow-brand-maroon/20 opacity-0 group-hover:opacity-100 transition-all">Verify</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="residentsContent" class="tab-content animate-in fade-in duration-300">
+            <div class="card bg-white p-0 overflow-hidden border border-black/5 shadow-xl shadow-black/5">
+                <table class="w-full text-left">
+                    <thead
+                        class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] border-b border-black/10">
+                        <tr>
+                            <th class="px-8 py-5">Resident</th>
+                            <th class="px-8 py-5">Assignment</th>
+                            <th class="px-8 py-5">Billing</th>
+                            <th class="px-8 py-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50 text-sm">
+                        <tr class="hover:bg-brand-cream/20 transition-all cursor-pointer group"
+                            onclick="openModal('John Doe', '2020-00123', 'JD', 'Active', 'resident')">
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-sage flex items-center justify-center font-bold text-white shadow-lg shadow-brand-sage/20">
+                                        JD</div>
+                                    <h5 class="font-bold">John Doe</h5>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 font-bold text-brand-maroon font-mono">Dorm 3 / 103-A</td>
+                            <td class="px-8 py-6 text-[10px] font-black text-brand-sage uppercase">Paid (Current)</td>
+                            <td class="px-8 py-6 text-right">
+                                <button
+                                    class="bg-gray-800 text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-sm opacity-0 group-hover:opacity-100 transition-all">Details</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'text-brand-maroon'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.add('text-gray-400'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            const btn = document.getElementById(tab + 'TabBtn');
+            btn.classList.add('active', 'text-brand-maroon');
+            btn.classList.remove('text-gray-400');
+            document.getElementById(tab + 'Content').classList.add('active');
+        }
+
+        function openModal(name, id, initials, status, type) {
+            document.getElementById('studentName').innerText = name;
+            document.getElementById('studentID').innerText = id;
+            document.getElementById('modalInitials').innerText = initials;
+            document.getElementById('statusBadge').innerText = status;
+
+            const docSection = document.getElementById('docSection');
+            const mainBtn = document.getElementById('mainActionBtn');
+
+            if (type === 'pending') {
+                docSection.classList.remove('hidden');
+                mainBtn.innerText = "Approve & Verify";
+                mainBtn.className = "flex-[2] btn-primary py-4 text-lg bg-brand-sage shadow-xl";
+            } else {
+                docSection.classList.add('hidden');
+                mainBtn.innerText = "Close Profile";
+                mainBtn.className = "flex-[2] btn-primary py-4 text-lg bg-gray-800 shadow-xl";
+            }
+
+            document.getElementById('reviewModal').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('reviewModal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

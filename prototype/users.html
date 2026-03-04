@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Directory | NestUP Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { maroon: '#A34A4A', sage: '#7D9D74', yellow: '#F9E076', blue: '#90CAF9', cream: '#F7F4F0' }
+                    },
+                    borderRadius: { 'sm': '12px', 'md': '24px', 'lg': '40px' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-btn.active {
+            color: var(--brand-maroon);
+            border-bottom: 2px solid var(--brand-maroon);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream text-[#2D2D2D] font-sans antialiased flex">
+    <!-- Hardcoded Admin Sidebar -->
+    <aside class="w-64 h-screen bg-[#2D2D2D] text-white flex flex-col fixed left-0 top-0 z-50">
+        <div class="p-8 flex items-center gap-2">
+            <div
+                class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold text-lg">
+                N</div>
+            <span class="text-xl font-bold tracking-tight uppercase">NestUP Admin</span>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="admin-dashboard.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="admin.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                Registrar
+            </a>
+            <a href="users.html"
+                class="nav-link active flex items-center gap-3 px-4 py-3 rounded-sm font-bold transition-all">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                    </path>
+                </svg>
+                Users
+            </a>
+            <a href="occupancy.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+                Room Matrix
+            </a>
+            <a href="add-dorm.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Manage Dorms
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-white/5">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-maroon flex items-center justify-center font-bold">RR</div>
+                <div>
+                    <h4 class="text-sm font-bold">Reginald R.</h4>
+                    <p class="text-xs text-white/40 font-medium">System Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-64 flex-1 p-8">
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-black uppercase tracking-tight">Directory</h1>
+                <p class="text-gray-500 font-medium text-sm">Managing <span
+                        class="text-brand-maroon font-black uppercase tracking-widest">Global Users</span>.</p>
+            </div>
+            <div class="relative hidden md:block">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </span>
+                <input type="text" placeholder="Search users by name/ID..."
+                    class="pl-12 pr-6 py-3 bg-white border border-black/5 rounded-sm w-96 outline-none focus:border-brand-maroon/20 font-medium shadow-sm">
+            </div>
+        </header>
+
+        <div class="flex gap-8 mb-8 border-b border-black/5">
+            <button onclick="switchTab('managers')" id="managersTabBtn"
+                class="tab-btn px-2 py-4 font-bold text-xs tracking-[0.2em] uppercase active transition-all">Personnel</button>
+            <button onclick="switchTab('students')" id="studentsTabBtn"
+                class="tab-btn px-2 py-4 font-bold text-xs tracking-[0.2em] uppercase text-gray-400 hover:text-brand-maroon transition-all">Students</button>
+        </div>
+
+        <div id="managersContent" class="tab-content active animate-in fade-in duration-300">
+            <div class="card bg-white p-0 overflow-hidden border border-black/5 shadow-xl shadow-black/5">
+                <table class="w-full text-left">
+                    <thead
+                        class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] border-b border-black/10">
+                        <tr>
+                            <th class="px-8 py-5">Personnel Name</th>
+                            <th class="px-8 py-5">Designated Assignment</th>
+                            <th class="px-8 py-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50 text-sm">
+                        <tr>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-maroon flex items-center justify-center font-bold text-white shadow-xl shadow-brand-maroon/20">
+                                        RR</div>
+                                    <div>
+                                        <h5 class="font-bold">Reginald Recario</h5>
+                                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Head of
+                                            Housing</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <select
+                                    class="bg-gray-50 border border-black/5 px-4 py-2 rounded-sm font-bold text-[10px] uppercase tracking-widest text-gray-500 outline-none">
+                                    <option>Global Administrator</option>
+                                    <option>Dormitoryo Tres</option>
+                                </select>
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <button
+                                    class="text-brand-maroon font-bold text-[10px] uppercase tracking-widest px-4 py-2 bg-brand-maroon/5 rounded-sm">Update</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="studentsContent" class="tab-content animate-in fade-in duration-300">
+            <div class="card bg-white p-0 overflow-hidden border border-black/5 shadow-xl shadow-black/5">
+                <table class="w-full text-left">
+                    <thead
+                        class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] border-b border-black/10">
+                        <tr>
+                            <th class="px-8 py-5">Full Name</th>
+                            <th class="px-8 py-5">ID (Academic)</th>
+                            <th class="px-8 py-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50 text-sm">
+                        <tr>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-cream border border-brand-maroon/10 flex items-center justify-center font-bold text-brand-maroon">
+                                        AM</div>
+                                    <h5 class="font-bold">Athalia Marfil</h5>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 font-mono font-bold tracking-tight">2021-45678</td>
+                            <td class="px-8 py-6 text-right">
+                                <button
+                                    class="bg-gray-800 text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-sm">Details</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'text-brand-maroon'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.add('text-gray-400'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            const btn = document.getElementById(tab + 'TabBtn');
+            btn.classList.add('active', 'text-brand-maroon');
+            btn.classList.remove('text-gray-400');
+            document.getElementById(tab + 'Content').classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Occupancy Matrix | NestUP Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { maroon: '#A34A4A', sage: '#7D9D74', yellow: '#F9E076', blue: '#90CAF9', cream: '#F7F4F0' }
+                    },
+                    borderRadius: { 'sm': '12px', 'md': '24px', 'lg': '40px' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .bed-unit {
+            transition: all 0.2s ease-in-out;
+            border-bottom-width: 4px;
+        }
+
+        .bed-unit:hover {
+            transform: translateY(-4px);
+            filter: brightness(0.95);
+            cursor: pointer;
+        }
+
+        .bed-available {
+            border-color: #7D9D74;
+            background: #f0f7f0;
+            color: #3d5e35;
+        }
+
+        .bed-occupied {
+            border-color: #A34A4A;
+            background: #fff5f5;
+            color: #7a2d2d;
+        }
+
+        .bed-maintenance {
+            border-color: #F9E076;
+            background: #fffdf0;
+            color: #856404;
+        }
+
+        .floor-nav-item.active {
+            background: var(--brand-maroon);
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(163, 74, 74, 0.3);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .floor-content {
+            display: none;
+        }
+
+        .floor-content.active {
+            display: grid;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .student-item:hover {
+            background: var(--brand-cream);
+            border-color: var(--brand-maroon);
+        }
+
+        .student-item.selected {
+            background: #fff5f5;
+            border-color: var(--brand-maroon);
+            outline: 2px solid var(--brand-maroon);
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream text-[#2D2D2D] font-sans antialiased flex">
+    <!-- Main Admin Sidebar -->
+    <aside class="w-64 h-screen bg-[#2D2D2D] text-white flex flex-col fixed left-0 top-0 z-50">
+        <div class="p-8 flex items-center gap-2">
+            <div
+                class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold text-lg">
+                N</div>
+            <span class="text-xl font-bold tracking-tight uppercase">NestUP Admin</span>
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="admin-dashboard.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">Dashboard</a>
+            <a href="admin.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">Registrar</a>
+            <a href="users.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">Users</a>
+            <a href="occupancy.html"
+                class="nav-link active flex items-center gap-3 px-4 py-3 rounded-sm font-bold transition-all">Room
+                Matrix</a>
+            <a href="add-dorm.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">Manage
+                Dorms</a>
+        </nav>
+    </aside>
+
+    <!-- Matrix Navigation Sidebar -->
+    <aside class="w-64 h-screen bg-white border-r border-black/5 flex flex-col fixed left-64 top-0 z-40 p-6 pt-10">
+        <h2 class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-6 px-4">Floor Navigator</h2>
+        <div class="space-y-3">
+            <button onclick="switchFloor(1)" id="floorBtn1"
+                class="floor-nav-item active w-full text-left px-5 py-4 rounded-sm font-bold text-sm flex justify-between items-center transition-all">
+                Ground Floor
+                <span class="text-[10px] opacity-60">Floor 1</span>
+            </button>
+            <button onclick="switchFloor(2)" id="floorBtn2"
+                class="floor-nav-item w-full text-left px-5 py-4 rounded-sm font-bold text-sm flex justify-between items-center text-gray-500 hover:bg-gray-50 transition-all">
+                Second Floor
+                <span class="text-[10px] opacity-60">Floor 2</span>
+            </button>
+            <button onclick="switchFloor(3)" id="floorBtn3"
+                class="floor-nav-item w-full text-left px-5 py-4 rounded-sm font-bold text-sm flex justify-between items-center text-gray-500 hover:bg-gray-50 transition-all">
+                Third Floor
+                <span class="text-[10px] opacity-60">Floor 3</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-[512px] flex-1 p-10 pr-16 min-h-screen">
+        <header class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-3xl font-black uppercase tracking-tight" id="floorTitle">Ground Floor Overview</h1>
+                <p class="text-gray-400 font-medium">Dormitoryo Tres — Room Assignment Matrix</p>
+            </div>
+        </header>
+
+        <!-- Floor 1 Content -->
+        <div id="floor1" class="floor-content active grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-8 pb-20">
+            <div
+                class="bg-white p-6 rounded-sm border border-black/5 shadow-sm hover:ring-2 hover:ring-brand-maroon/10 transition-all">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-black text-brand-maroon">Room 101</h3>
+                    <span
+                        class="text-[8px] font-black uppercase text-gray-300 tracking-widest px-2 py-1 bg-gray-50 rounded-full">Shared
+                        Quad</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="openAssignModal('101','A', 'Male', 'Quad')"
+                        class="bed-unit bed-occupied p-3 rounded-sm text-center">
+                        <span class="text-[8px] font-black uppercase opacity-40 block mb-1">Bed A</span>
+                        <span class="text-xs font-bold truncate block">A. Marfil</span>
+                    </div>
+                    <div onclick="openAssignModal('101','B', 'Male', 'Quad')"
+                        class="bed-unit bed-available p-3 rounded-sm text-center">
+                        <span class="text-[8px] font-black uppercase opacity-40 block mb-1">Bed B</span>
+                        <span class="text-[10px] font-black">VACANT</span>
+                    </div>
+                </div>
+            </div>
+            <!-- More room simulations... -->
+        </div>
+
+        <div id="floor2" class="floor-content grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-8 pb-20">
+            <div class="bg-white p-6 rounded-sm border border-black/5 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-black text-brand-maroon">Room 201</h3>
+                    <span
+                        class="text-[8px] font-black uppercase text-gray-300 tracking-widest px-2 py-1 bg-gray-50 rounded-full">Female
+                        Duo</span>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                    <div onclick="openAssignModal('201','A', 'Female', 'Duo')"
+                        class="bed-unit bed-available p-4 rounded-sm text-center">
+                        <span class="text-[8px] font-black uppercase opacity-40 block mb-1">Bed A</span>
+                        <span class="text-[10px] font-black">VACANT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ENHANCED Assignment Modal with Filters -->
+    <div id="assignModal" class="modal-overlay">
+        <div
+            class="card bg-white w-full max-w-3xl p-0 overflow-hidden animate-in fade-in zoom-in duration-300 shadow-2xl flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="p-8 border-b border-black/5 bg-gray-50 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-black uppercase tracking-tight">Assign Accommodation</h3>
+                    <p class="text-[10px] font-black text-brand-maroon uppercase tracking-widest mt-1"
+                        id="modalTargetLabel">Room 101 — Bed C</p>
+                </div>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-black transition-all">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-10 space-y-10">
+                <!-- 1. Search & Student Filters Section -->
+                <section class="space-y-6">
+                    <div class="flex justify-between items-end">
+                        <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Find Matching Student
+                        </h4>
+                        <span
+                            class="text-[10px] font-black text-brand-maroon uppercase bg-brand-maroon/10 px-3 py-1 rounded-full"
+                            id="targetPreference">Prefers: Shared Quad</span>
+                    </div>
+
+                    <!-- Filter Controls for Older Users (Big & Clear) -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Filter by
+                                Gender</label>
+                            <select id="genderFilter"
+                                class="w-full p-4 bg-gray-50 border-2 border-black/5 rounded-sm font-bold text-sm outline-none focus:border-brand-maroon/20">
+                                <option value="All">All Genders</option>
+                                <option value="Male" selected>Male (Room Constraint)</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Room
+                                Preference</label>
+                            <select id="prefFilter"
+                                class="w-full p-4 bg-gray-50 border-2 border-black/5 rounded-sm font-bold text-sm outline-none focus:border-brand-maroon/20">
+                                <option value="All">Any Preference</option>
+                                <option value="Quad" selected>Prefers Quad (Match)</option>
+                                <option value="Duo">Prefers Duo</option>
+                                <option value="Solo">Prefers Solo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative">
+                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </span>
+                        <input type="text" placeholder="Search verified students name or ID..."
+                            class="w-full pl-14 pr-6 py-5 bg-white border-2 border-black/5 rounded-sm font-bold text-lg outline-none focus:border-brand-maroon/20">
+                    </div>
+
+                    <!-- Match Results List -->
+                    <div class="space-y-3">
+                        <p class="text-[10px] font-black text-gray-300 uppercase tracking-widest px-2">Top Matches
+                            (Verified Students)</p>
+
+                        <!-- Student Item 1 -->
+                        <div
+                            class="student-item p-4 border border-black/5 rounded-sm flex items-center justify-between cursor-pointer transition-all bg-gray-50/50">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-brand-maroon text-white flex items-center justify-center font-black">
+                                    JS</div>
+                                <div>
+                                    <h5 class="text-sm font-black">Justin Sy</h5>
+                                    <div class="flex gap-2 mt-1">
+                                        <span
+                                            class="text-[8px] font-black uppercase px-2 py-0.5 bg-brand-blue/10 text-brand-blue rounded-full">Male</span>
+                                        <span
+                                            class="text-[8px] font-black uppercase px-2 py-0.5 bg-brand-sage/10 text-brand-sage rounded-full">Prefers
+                                            Quad</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="px-6 py-2 bg-brand-maroon text-white text-[10px] font-black uppercase tracking-widest rounded-sm">Select</button>
+                        </div>
+
+                        <!-- Student Item 2 -->
+                        <div
+                            class="student-item p-4 border border-black/5 rounded-sm flex items-center justify-between cursor-pointer transition-all hover:bg-white">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center font-black">
+                                    MC</div>
+                                <div>
+                                    <h5 class="text-sm font-black">Mateo Cruz</h5>
+                                    <div class="flex gap-2 mt-1">
+                                        <span
+                                            class="text-[8px] font-black uppercase px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full">Male</span>
+                                        <span
+                                            class="text-[8px] font-black uppercase px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full">Prefers
+                                            Duo</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="px-6 py-2 bg-gray-100 text-gray-400 text-[10px] font-black uppercase tracking-widest rounded-sm">Select</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Final Details Section -->
+                <section class="pt-10 border-t border-black/5 grid grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Lease
+                            Terms</label>
+                        <select class="w-full p-4 bg-gray-50 border border-black/5 rounded-sm font-bold text-sm">
+                            <option>Semestral (5 Months)</option>
+                            <option>Annual (10 Months)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Move-in
+                            Date</label>
+                        <input type="date" value="2026-08-15"
+                            class="w-full p-4 bg-gray-50 border border-black/5 rounded-sm font-bold text-sm">
+                    </div>
+                </section>
+            </div>
+
+            <!-- Modal Footer Controls -->
+            <div class="p-8 border-t border-black/5 bg-gray-50 flex gap-4">
+                <button onclick="closeModal()"
+                    class="flex-1 py-5 bg-white border border-black/10 text-gray-400 font-black uppercase tracking-widest text-xs rounded-sm hover:bg-gray-100 transition-all">Discard</button>
+                <button onclick="alert('Assignment Successfully Processed'); closeModal();"
+                    class="flex-[2] py-5 bg-brand-sage text-white font-black uppercase tracking-widest text-sm rounded-sm shadow-2xl shadow-brand-sage/20 hover:scale-[1.02] transition-all">Confirm
+                    Assignment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchFloor(floorNum) {
+            document.querySelectorAll('.floor-nav-item').forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-maroon', 'text-white');
+                btn.classList.add('text-gray-500', 'hover:bg-gray-50');
+            });
+            document.getElementById('floorBtn' + floorNum).classList.add('active');
+            document.querySelectorAll('.floor-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('floor' + floorNum).classList.add('active');
+            document.getElementById('floorTitle').innerText = floorNum === 1 ? "Ground Floor Overview" : floorNum === 2 ? "Second Floor Overview" : "Third Floor Overview";
+        }
+
+        function openAssignModal(room, bed, gender, pref) {
+            document.getElementById('modalTargetLabel').innerText = `Room ${room} — Bed ${bed}`;
+            document.getElementById('targetPreference').innerText = `Constraint: ${gender} / Prefers ${pref}`;
+
+            // Set default filters to match the room constraint automatically
+            document.getElementById('genderFilter').value = gender;
+            document.getElementById('prefFilter').value = pref;
+
+            document.getElementById('assignModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('assignModal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

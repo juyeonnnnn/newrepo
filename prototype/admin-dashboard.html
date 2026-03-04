@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | NestUP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { maroon: '#A34A4A', sage: '#7D9D74', yellow: '#F9E076', blue: '#90CAF9', cream: '#F7F4F0' }
+                    },
+                    borderRadius: { 'sm': '12px', 'md': '24px', 'lg': '40px' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-circle {
+            background: conic-gradient(var(--brand-maroon) 82%, #eee 0);
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chart-center {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--brand-maroon);
+        }
+
+        .calendar-grid div {
+            padding: 12px 0;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .calendar-active {
+            background: var(--brand-maroon);
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(163, 74, 74, 0.3);
+        }
+
+        .task-item:hover {
+            transform: translateX(8px);
+            border-left-color: var(--brand-maroon);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream text-[#2D2D2D] font-sans antialiased flex">
+    <!-- Hardcoded Admin Sidebar -->
+    <aside class="w-64 h-screen bg-[#2D2D2D] text-white flex flex-col fixed left-0 top-0 z-50">
+        <div class="p-8 flex items-center gap-2">
+            <div
+                class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold text-lg">
+                N</div>
+            <span class="text-xl font-bold tracking-tight uppercase">NestUP Admin</span>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="admin-dashboard.html"
+                class="nav-link active flex items-center gap-3 px-4 py-3 rounded-sm font-bold transition-all">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="admin.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                Registrar
+            </a>
+            <a href="users.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                    </path>
+                </svg>
+                Users
+            </a>
+            <a href="occupancy.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+                Room Matrix
+            </a>
+            <a href="add-dorm.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Manage Dorms
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-white/5">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-maroon flex items-center justify-center font-bold">RR</div>
+                <div>
+                    <h4 class="text-sm font-bold">Reginald R.</h4>
+                    <p class="text-xs text-white/40 font-medium">System Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-64 flex-1 p-8">
+        <header class="flex justify-between items-center mb-12">
+            <div class="flex-1">
+                <h1 class="text-3xl font-black uppercase tracking-tight">Performance</h1>
+                <p class="text-gray-500 font-medium text-sm">Real-time Operations Insight</p>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Global Search -->
+                <div class="relative hidden md:block">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </span>
+                    <input type="text" placeholder="Search system..."
+                        class="pl-12 pr-6 py-2.5 bg-white border border-black/5 rounded-sm w-64 outline-none focus:border-brand-maroon/20 font-medium shadow-sm">
+                </div>
+
+                <div class="flex items-center gap-4 border-l border-black/10 pl-6">
+                    <div class="text-right">
+                        <p class="text-[10px] font-black uppercase tracking-widest text-brand-maroon">Wednesday</p>
+                        <p class="font-bold text-sm">March 04, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="card bg-white p-8 flex items-center gap-8 shadow-xl shadow-black/5">
+                        <div class="chart-circle">
+                            <div class="chart-center">82%</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">Total Occupancy</h3>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">DORMITORYO
+                                TRES</p>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] font-black text-brand-maroon uppercase tracking-widest">● 142
+                                    Occupied</span>
+                                <span class="text-[10px] font-black text-gray-300 uppercase tracking-widest">○ 32
+                                    Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card bg-brand-maroon text-white p-8 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h2 class="text-5xl font-black mb-2 tracking-tighter">18</h2>
+                            <p class="font-bold opacity-80 uppercase text-[10px] tracking-[0.2em] mb-4">Pending
+                                verifications</p>
+                            <a href="admin.html"
+                                class="inline-block bg-white text-brand-maroon text-[10px] font-black uppercase tracking-widest px-6 py-2 rounded-full transition-all">Review
+                                Queue</a>
+                        </div>
+                        <svg class="absolute -right-8 -bottom-8 w-40 h-40 opacity-10" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <section class="card bg-white p-8 shadow-xl shadow-black/5">
+                    <div class="flex justify-between items-center mb-10">
+                        <h3 class="text-xl font-bold">Logistics Calendar</h3>
+                        <div class="flex gap-2">
+                            <button
+                                class="w-8 h-8 rounded-sm bg-gray-50 border border-black/5 flex items-center justify-center text-gray-400"><svg
+                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 19l-7-7 7-7"></path>
+                                </svg></button>
+                            <button
+                                class="w-8 h-8 rounded-sm bg-gray-50 border border-black/5 flex items-center justify-center text-gray-400"><svg
+                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7"></path>
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-4 text-center mb-6">
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Sun</div>
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Mon</div>
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Tue</div>
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Wed</div>
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Thu</div>
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Fri</div>
+                        <div class="text-[10px] font-black text-gray-300 uppercase tracking-widest">Sat</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-4 calendar-grid">
+                        <div class="text-gray-200">22</div>
+                        <div class="text-gray-200">23</div>
+                        <div class="text-gray-200">24</div>
+                        <div class="text-gray-200">25</div>
+                        <div class="text-gray-200">26</div>
+                        <div class="text-gray-200">27</div>
+                        <div class="text-gray-200">28</div>
+                        <div class="text-gray-600 font-bold">1</div>
+                        <div class="text-gray-600 font-bold">2</div>
+                        <div class="text-gray-600 font-bold">3</div>
+                        <div class="calendar-active">4</div>
+                        <div class="text-gray-600 font-bold">5</div>
+                        <div class="text-gray-600 font-bold">6</div>
+                        <div class="text-gray-600 font-bold">7</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="space-y-8">
+                <section class="card bg-white p-8 shadow-xl shadow-black/5 min-h-[500px]">
+                    <div class="flex justify-between items-center mb-10">
+                        <h3 class="text-xl font-bold">Schedule</h3>
+                        <button
+                            class="w-8 h-8 bg-brand-maroon/10 text-brand-maroon rounded-full flex items-center justify-center font-bold">+</button>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="task-item pl-4 border-l-4 border-brand-yellow py-2">
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">09:00 AM</p>
+                            <h4 class="font-bold text-sm">Review Applications</h4>
+                        </div>
+                        <div class="task-item pl-4 border-l-4 border-brand-blue py-2">
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">02:00 PM</p>
+                            <h4 class="font-bold text-sm">Manager sync</h4>
+                        </div>
+                        <div class="task-item pl-4 border-l-4 border-brand-sage py-2">
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">04:30 PM</p>
+                            <h4 class="font-bold text-sm">Room Inspection</h4>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

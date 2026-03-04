@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Housing | NestUP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#A34A4A',
+                            sage: '#7D9D74',
+                            yellow: '#F9E076',
+                            blue: '#8ECAE6',
+                            cream: '#F7F4F0',
+                        }
+                    },
+                    borderRadius: {
+                        'sm': '12px',
+                        'md': '24px',
+                        'lg': '40px',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-cream text-[#2D2D2D] font-sans antialiased">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold">N
+                </div>
+                <span class="text-xl font-bold tracking-tight text-brand-maroon uppercase">NestUP</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-bold text-gray-400">Step 1 of 3</span>
+                <a href="dashboard.html" class="text-gray-400 hover:text-brand-maroon font-bold text-sm">Cancel</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <header class="mb-12 text-center">
+                <h1 class="text-4xl font-bold mb-4">Accommodation Application</h1>
+                <p class="text-gray-500 font-medium">Please fill out the details below to apply for <span
+                        class="text-brand-maroon font-bold">Dormitoryo Tres</span>.</p>
+            </header>
+
+            <form class="space-y-8">
+                <!-- Personal Info -->
+                <section class="card bg-white">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span
+                            class="w-6 h-6 rounded-full bg-brand-maroon text-white text-xs flex items-center justify-center">1</span>
+                        Personal Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase">First Name</label>
+                            <input type="text" value="Athalia"
+                                class="w-full p-4 bg-brand-cream/30 border border-black/5 rounded-sm outline-none focus:border-brand-maroon/20 transition-all font-medium">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase">Last Name</label>
+                            <input type="text" value="Marfil"
+                                class="w-full p-4 bg-brand-cream/30 border border-black/5 rounded-sm outline-none focus:border-brand-maroon/20 transition-all font-medium">
+                        </div>
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-xs font-bold text-gray-400 uppercase">Student Number</label>
+                            <input type="text" placeholder="20XX-XXXXX"
+                                class="w-full p-4 bg-brand-cream/30 border border-black/5 rounded-sm outline-none focus:border-brand-maroon/20 transition-all font-medium font-mono text-lg">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Documents -->
+                <section class="card bg-white">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span
+                            class="w-6 h-6 rounded-full bg-brand-maroon text-white text-xs flex items-center justify-center">2</span>
+                        Required Documents
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Please upload a clear copy of your Form 5 and Certificate of
+                        Good Moral Character.</p>
+
+                    <div class="space-y-4">
+                        <div
+                            class="p-8 border-2 border-dashed border-gray-100 rounded-md text-center hover:border-brand-maroon/20 transition-all cursor-pointer group">
+                            <div
+                                class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-brand-maroon/10">
+                                <svg class="w-6 h-6 text-gray-400 group-hover:text-brand-maroon" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="font-bold">Drop your files here</p>
+                            <p class="text-xs text-gray-400 mt-1 uppercase font-bold tracking-widest">PDF or JPEG, max
+                                5MB</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Finalization -->
+                <section class="card bg-white">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span
+                            class="w-6 h-6 rounded-full bg-brand-maroon text-white text-xs flex items-center justify-center">3</span>
+                        Confirmation
+                    </h2>
+                    <label class="flex items-start gap-4 cursor-pointer group">
+                        <input type="checkbox"
+                            class="mt-1 w-5 h-5 rounded-sm border-gray-300 text-brand-maroon focus:ring-brand-maroon">
+                        <span class="text-sm text-gray-600 leading-relaxed font-medium">I hereby certify that the
+                            information provided is true and correct. I understand that any false information may
+                            disqualify my application for campus housing.</span>
+                    </label>
+                </section>
+
+                <div class="flex gap-4">
+                    <a href="dashboard.html"
+                        class="flex-1 text-center py-4 bg-gray-100 text-gray-500 rounded-sm font-bold hover:bg-gray-200 transition-all">Save
+                        Draft</a>
+                    <button type="button" onclick="alert('Proceeding to Next Step...')"
+                        class="flex-[2] btn-primary py-4 text-lg">Next Step</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+
+</html>

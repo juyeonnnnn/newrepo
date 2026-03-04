@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dormitoryo Tres Unit 1 | NestUP Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { maroon: '#A34A4A', sage: '#7D9D74', yellow: '#F9E076', blue: '#90CAF9', cream: '#F7F4F0' }
+                    },
+                    borderRadius: { 'sm': '12px', 'md': '24px', 'lg': '40px' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 250px 250px;
+            gap: 8px;
+        }
+
+        .grid-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+
+        .grid-gallery div:first-child {
+            grid-row: span 2;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .grid-gallery div:nth-child(3) {
+            border-radius: 0 12px 0 0;
+        }
+
+        .grid-gallery div:last-child {
+            border-radius: 0 0 12px 0;
+        }
+
+        .grid-gallery div {
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .grid-gallery div:hover img {
+            filter: brightness(0.8);
+        }
+
+        .sticky-reserve {
+            position: sticky;
+            top: 120px;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-[#2D2D2D] font-sans antialiased pb-20">
+    <!-- Navbar -->
+    <nav class="h-20 border-b border-gray-100 flex items-center justify-between px-20 bg-white sticky top-0 z-50">
+        <a href="gallery.html" class="flex items-center gap-2">
+            <div
+                class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold text-lg">
+                N</div>
+            <span class="text-xl font-bold tracking-tight uppercase">NestUP</span>
+        </a>
+        <div class="flex items-center gap-8 text-sm font-bold opacity-70">
+            <a href="gallery.html" class="hover:text-brand-maroon transition-all">Back to Search</a>
+            <div class="w-[1px] h-4 bg-gray-200"></div>
+            <button class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z">
+                    </path>
+                </svg> Share</button>
+            <button class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                    </path>
+                </svg> Save</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-8">
+        <header class="mb-6">
+            <h1 class="text-3xl font-black tracking-tight mb-2">Dormitoryo Tres — Quad Sharing Unit</h1>
+            <div class="flex justify-between items-center text-sm font-bold">
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1"><svg class="w-4 h-4 text-brand-maroon" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                            </path>
+                        </svg> 4.85</span>
+                    <span class="underline">128 Reviews</span>
+                    <span class="underline">Los Baños, Laguna</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Gallery Grid (Airbnb Style) -->
+        <section class="grid-gallery mb-12">
+            <div><img src="https://images.unsplash.com/photo-1555854817-2760b848b592?auto=format&fit=crop&w=1200&q=80"
+                    alt="Main"></div>
+            <div><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80"
+                    alt="Room 1"></div>
+            <div><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=600&q=80"
+                    alt="Room 2"></div>
+            <div><img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecde9d3?auto=format&fit=crop&w=600&q=80"
+                    alt="Lounge"></div>
+            <div><img src="https://images.unsplash.com/photo-1505691938895-1758d7eaa511?auto=format&fit=crop&w=600&q=80"
+                    alt="Study"></div>
+        </section>
+
+        <!-- Details Flex -->
+        <div class="flex flex-col lg:flex-row gap-16">
+            <!-- Left Info -->
+            <div class="lg:w-2/3 space-y-12">
+                <section class="border-b border-gray-100 pb-12">
+                    <h2 class="text-2xl font-bold mb-2">Housing managed by Reginald R.</h2>
+                    <p class="text-gray-500 font-medium">4 Students · 4 Beds · Shared Bathroom · Common Kitchen</p>
+                </section>
+
+                <section class="border-b border-gray-100 pb-12 space-y-6">
+                    <div class="flex gap-4">
+                        <svg class="w-6 h-6 text-gray-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                            </path>
+                        </svg>
+                        <div>
+                            <h4 class="font-bold">Proximity to Campus</h4>
+                            <p class="text-sm text-gray-500">Only an 8-minute walk to the Animal Science complex.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <svg class="w-6 h-6 text-gray-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                        <div>
+                            <h4 class="font-bold">Safe & Secured</h4>
+                            <p class="text-sm text-gray-500">24/7 RFID entry and biometric security for student
+                                residents.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pb-12">
+                    <h3 class="text-xl font-bold mb-6">What this place offers</h3>
+                    <div class="grid grid-cols-2 gap-y-4 font-medium text-sm">
+                        <div class="flex items-center gap-4"><svg class="w-5 h-5 opacity-50" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0">
+                                </path>
+                            </svg> Fast Wi-Fi (100Mbps)</div>
+                        <div class="flex items-center gap-4"><svg class="w-5 h-5 opacity-50" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                </path>
+                            </svg> Study Lounge</div>
+                        <div class="flex items-center gap-4"><svg class="w-5 h-5 opacity-50" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 10h18M7 15h1m4 0h1m4 0h1m-7 4h12a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                </path>
+                            </svg> Shared Microwave</div>
+                        <div class="flex items-center gap-4 text-gray-400 line-through"><svg class="w-5 h-5 opacity-30"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg> Air Conditioning</div>
+                    </div>
+                    <button
+                        class="mt-10 px-8 py-3 border border-black font-bold rounded-md hover:bg-gray-50 transition-all text-sm">Show
+                        all 32 amenities</button>
+                </section>
+            </div>
+
+            <!-- Right Sidebar (Sticky Reservation) -->
+            <div class="lg:w-1/3">
+                <div
+                    class="sticky-reserve card bg-white border border-gray-200 p-8 shadow-2xl shadow-black/5 rounded-sm">
+                    <div class="flex justify-between items-center mb-6">
+                        <p class="text-2xl font-bold">₱4,500 <span class="text-sm font-normal text-gray-500">/
+                                month</span></p>
+                        <span class="text-xs font-bold underline">★ 4.85</span>
+                    </div>
+
+                    <div class="border border-gray-300 rounded-md mb-6 divide-y divide-gray-300 overflow-hidden">
+                        <div class="grid grid-cols-2 divide-x divide-gray-300">
+                            <div class="p-3">
+                                <p class="text-[9px] font-black uppercase tracking-widest mb-1">Move-In</p>
+                                <p class="text-sm font-medium">Aug 15, 2026</p>
+                            </div>
+                            <div class="p-3">
+                                <p class="text-[9px] font-black uppercase tracking-widest mb-1">Move-Out</p>
+                                <p class="text-sm font-medium">Dec 15, 2026</p>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <p class="text-[9px] font-black uppercase tracking-widest mb-1">Occupants</p>
+                            <p class="text-sm font-medium">1 Student</p>
+                        </div>
+                    </div>
+
+                    <button
+                        class="w-full py-4 bg-brand-maroon text-white font-black uppercase tracking-[0.2em] text-sm rounded-sm mb-4 shadow-xl shadow-brand-maroon/20 hover:scale-[1.02] transition-all">Check
+                        Eligibility</button>
+                    <p class="text-center text-xs text-gray-400">You won't be charged yet</p>
+
+                    <div class="mt-8 space-y-4 text-sm">
+                        <div class="flex justify-between"><span class="underline text-gray-600">₱4,500 x 5 months</span>
+                            <span>₱22,500</span>
+                        </div>
+                        <div
+                            class="flex justify-between border-t border-gray-100 pt-4 font-bold text-lg text-brand-maroon">
+                            <span>Total Contract</span> <span>₱22,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Dormitories | NestUP Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { maroon: '#A34A4A', sage: '#7D9D74', yellow: '#F9E076', blue: '#8ECAE6', cream: '#F7F4F0' }
+                    },
+                    borderRadius: { 'sm': '12px', 'md': '24px', 'lg': '40px' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream text-[#2D2D2D] font-sans antialiased flex">
+    <!-- Hardcoded Admin Sidebar -->
+    <aside class="w-64 h-screen bg-[#2D2D2D] text-white flex flex-col fixed left-0 top-0 z-50">
+        <div class="p-8 flex items-center gap-2">
+            <div
+                class="w-8 h-8 bg-brand-maroon rounded-sm flex items-center justify-center text-white font-bold text-lg">
+                N</div>
+            <span class="text-xl font-bold tracking-tight uppercase">NestUP Admin</span>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="admin-dashboard.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="admin.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                Registrar
+            </a>
+            <a href="users.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                    </path>
+                </svg>
+                Users
+            </a>
+            <a href="occupancy.html"
+                class="nav-link flex items-center gap-3 px-4 py-3 text-white/50 hover:bg-white/5 hover:text-white rounded-sm transition-all font-medium">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+                Room Matrix
+            </a>
+            <a href="add-dorm.html"
+                class="nav-link active flex items-center gap-3 px-4 py-3 rounded-sm font-bold transition-all">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Manage Dorms
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-white/5">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-maroon flex items-center justify-center font-bold">RR</div>
+                <div>
+                    <h4 class="text-sm font-bold">Reginald R.</h4>
+                    <p class="text-xs text-white/40 font-medium">System Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-64 flex-1 p-8">
+        <header class="flex justify-between items-end mb-12">
+            <div>
+                <h1 class="text-3xl font-black uppercase tracking-tight">Provisioning</h1>
+                <p class="text-gray-500 font-medium text-sm">Registering <span
+                        class="text-brand-maroon font-black uppercase tracking-widest">New Property Assets</span>.</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <section class="card bg-white p-8 space-y-8 shadow-xl shadow-black/5">
+                <h2 class="text-xl font-bold uppercase tracking-tight">Manual Provisioning</h2>
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Property
+                            Name</label>
+                        <input type="text" id="dormName" placeholder="e.g. Makiling Residence Hall"
+                            class="w-full p-4 bg-brand-cream/30 border border-black/5 rounded-sm outline-none focus:border-brand-maroon/20 font-medium">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Room
+                                Capacity</label>
+                            <input type="number" id="roomCount" placeholder="50"
+                                class="w-full p-4 bg-brand-cream/30 border border-black/5 rounded-sm outline-none focus:border-brand-maroon/20 font-medium">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Beds Per
+                                Room</label>
+                            <input type="number" id="bedsPerRoom" placeholder="4"
+                                class="w-full p-4 bg-brand-cream/30 border border-black/5 rounded-sm outline-none focus:border-brand-maroon/20 font-medium">
+                        </div>
+                    </div>
+                    <button
+                        class="btn-primary w-full py-4 text-sm font-black uppercase tracking-widest shadow-xl shadow-brand-maroon/10">Initialize
+                        Assets</button>
+                </div>
+            </section>
+
+            <section class="space-y-8">
+                <div
+                    class="card bg-white text-center py-16 border-2 border-dashed border-gray-100 hover:border-brand-maroon/20 transition-all cursor-pointer group">
+                    <div
+                        class="w-16 h-16 bg-brand-maroon/5 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-maroon/10">
+                        <svg class="w-8 h-8 text-brand-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold tracking-tight mb-2">Import Spreadsheet</h2>
+                    <p class="text-gray-400 mb-8 max-w-xs mx-auto text-sm font-medium">Bulk register multiple hall
+                        locations via CSV.</p>
+                    <button
+                        class="bg-gray-100 text-gray-400 px-8 py-3 rounded-sm font-black text-[10px] uppercase tracking-widest">Get
+                        Template (.csv)</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

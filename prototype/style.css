@@ -1,0 +1,56 @@
+/* NestUP Prototype - Design System Tokens */
+:root {
+    --brand-maroon: #BE4547;
+    --brand-sage: #6E8E59;
+    --brand-yellow: #F9E076;
+    --brand-blue: #90CAF9;
+    --brand-cream: #F7F4F0;
+    --brand-white: #FFFFFF;
+    --text-main: #2D2D2D;
+
+    --radius-sm: 12px;
+    --radius-md: 24px;
+    --radius-lg: 40px;
+
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--brand-cream);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.btn-primary {
+    background-color: var(--brand-maroon);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.card {
+    background: var(--brand-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    padding: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.hero-input {
+    border-radius: var(--radius-lg);
+    padding: 16px 32px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: white;
+    width: 100%;
+}
