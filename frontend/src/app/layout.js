@@ -1,5 +1,5 @@
 // import fonts here for better performance 
-// only include the weights you really use in your project to keep font loading fast.
+// only include the weights you really use in the project to keep font loading fast.
 
 import { Poppins, Sora, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -8,13 +8,13 @@ import "./globals.css";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ['600'], // semibold
+  weight: ['500', '600'], // medium, semibold
 });
 
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-  weight: ['600'],
+  weight: ['600'], // semibold
 });
 
 const geist = Geist({
