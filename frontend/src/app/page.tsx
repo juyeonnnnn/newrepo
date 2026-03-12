@@ -1,9 +1,9 @@
 // this file renders the homepage //http://localhost:3000/
 // landing page: navbar, hero section, features, testimonials (none), footer
 
-import Navbar from "@/components/layout/navbar/Navbar.js";
-import Hero from "@/components/layout/landing/Hero.js";
-import Footer from "@/components/layout/footer/Footer.js";
+import Navbar from "@/components/layout/landingpage/Navbar";
+import Hero from "@/components/layout/landingpage/Hero";
+import Footer from "@/components/layout/landingpage/Footer";
 
 export default function Home() {
   return (

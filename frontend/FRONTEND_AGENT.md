@@ -18,7 +18,7 @@ This project is the **Frontend only**.
 ## Tech Stack
 
 - **Framework**: Next.js 16+ with App Router (`src/app/`)
-- **Language**: JavaScript (not TypeScript)
+- **Language**: TypeScript (not JavaScript)
 - **Styling**: Tailwind CSS v4 — use Tailwind classes, no separate CSS files unless absolutely necessary
 - **Database/Auth**: Supabase (PostgreSQL under the hood)
 - **Package manager**: npm
@@ -31,18 +31,48 @@ All code lives in `src/`.
 
 ```
 src/
-├── app/           → URL routes. Every folder = a page (page.js)
+├── app/           → URL routes. Every folder = a page (page.tsx)
 ├── components/    → Reusable UI (ui/, layout/, forms/, dashboard/)
 ├── lib/           → Supabase clients, utils, constants, validators
 ├── hooks/         → Custom React hooks (useAuth, useRooms, etc.)
 ├── context/       → React Context providers (AuthContext)
 ├── services/      → All Supabase data functions (CRUD operations)
 ├── styles/        → Extra CSS if needed
-└── middleware.js  → Route protection / auth guard
+└── middleware.ts  → Route protection / auth guard
 ```
 
 ---
 
+## Fonts
+
+This project uses **Google Fonts via Next.js built-in font optimization**.
+
+Fonts are imported using `next/font/google` in `layout.tsx`, so **no font files are stored in `/public`**.
+
+Only the font weights used in the design should be included to keep performance optimal. 
+
+Example usage:
+
+```tsx
+import { Poppins, Sora } from "next/font/google";
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ['500', '600'], // medium, semibold
+});
+
+export default function RootLayout({ children, }: { children: React.ReactNode;}) {
+  return (
+    <html lang="en" className={`${poppins.variable} ${sora.variable}`}>
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+---
 ## MANDATORY: Check Before You Code 🚨
 
 Before creating any new file or logic:
@@ -66,23 +96,43 @@ Before creating any new file or logic:
 
 ### 1. File Naming
 
-- Pages → `page.js` (lowercase, always this exact name)
-- Layouts → `layout.js` (lowercase, always this exact name)
-- Components → `PascalCase.jsx` (e.g. `RoomCard.jsx`, `Button.jsx`)
-- Hooks → `camelCase.js` starting with `use` (e.g. `useRooms.js`)
-- Services → `camelCase.js` ending with `Service` (e.g. `roomService.js`)
-- Context → `PascalCase.js` ending with `Context` (e.g. `AuthContext.js`)
+- Pages → `page.tsx` (lowercase, always this exact name)
+- Layouts → `layout.tsx` (lowercase, always this exact name)
+- Components → `PascalCase.tsx` (e.g. `RoomCard.tsx`, `Button.tsx`)
+- Hooks → `camelCase.ts` starting with `use` (e.g. `useRooms.ts`)
+- Services → `camelCase.ts` ending with `Service` (e.g. `roomService.ts`)
+- Context → `PascalCase.tsx` ending with `Context` (e.g. `AuthContext.tsx`)
+
+Notes:
+.tsx - (1) TypeScript + JSX; (2) Pages, Layouts, Components files render UI; (3) return (...) contains JSX; (4) Context usually wraps children with a provider .Provider
+
+.ts - (1) TypeScript logic, does not return JSX; (2) Hooks are usually a logic-only functions; (3) Services are data / API logic
+
+src
+ ├ app
+ │   ├ page.tsx        ← UI
+ │   ├ layout.tsx      ← UI
+ │
+ ├ components
+ │   ├ Navbar.tsx      ← UI
+ │   ├ RoomCard.tsx    ← UI
+ │
+ ├ hooks
+ │   ├ useRooms.ts     ← logic
+ │
+ ├ services
+ │   ├ roomService.ts  ← logic
 
 ### 2. Where Code Goes
 
 | What you are building | Where it goes |
 |---|---|
-| A new page/route | `src/app/[route]/page.js` |
+| A new page/route | `src/app/[route]/page.tsx` |
 | A reusable component | `src/components/ui/` or the appropriate subfolder |
 | A form component | `src/components/forms/` |
-| Functions to fetch/save data | `src/services/[feature]Service.js` |
-| A custom hook | `src/hooks/use[Feature].js` |
-| Supabase config | `src/lib/supabase/client.js` (browser) or `server.js` (server) |
+| Functions to fetch/save data | `src/services/[feature]Service.ts` |
+| A custom hook | `src/hooks/use[Feature].ts` |
+| Supabase config | `src/lib/supabase/client.ts` (browser) or `server.ts` (server) |
 
 ### 3. Imports
 
@@ -134,22 +184,22 @@ Every component is its own file. The filename and the function name must match.
 
 | URL | File |
 |---|---|
-| `/` | `src/app/page.js` |
-| `/login` | `src/app/login/page.js` |
-| `/dashboard` | `src/app/dashboard/page.js` |
-| `/dashboard/accommodations` | `src/app/dashboard/accommodations/page.js` |
-| `/dashboard/accommodations/[id]` | `src/app/dashboard/accommodations/[id]/page.js` |
-| `/dashboard/rooms` | `src/app/dashboard/rooms/page.js` |
-| `/dashboard/rooms/[id]` | `src/app/dashboard/rooms/[id]/page.js` |
-| `/dashboard/applications` | `src/app/dashboard/applications/page.js` |
-| `/dashboard/applications/new` | `src/app/dashboard/applications/new/page.js` |
-| `/dashboard/applications/[id]` | `src/app/dashboard/applications/[id]/page.js` |
-| `/dashboard/users` | `src/app/dashboard/users/page.js` |
-| `/dashboard/users/[id]` | `src/app/dashboard/users/[id]/page.js` |
-| `/dashboard/billing` | `src/app/dashboard/billing/page.js` |
-| `/dashboard/billing/[id]` | `src/app/dashboard/billing/[id]/page.js` |
-| `/dashboard/reports` | `src/app/dashboard/reports/page.js` |
-| `/dashboard/settings` | `src/app/dashboard/settings/page.js` |
+| `/` | `src/app/page.tsx` |
+| `/login` | `src/app/login/page.tsx` |
+| `/dashboard` | `src/app/dashboard/page.tsx` |
+| `/dashboard/accommodations` | `src/app/dashboard/accommodations/page.tsx` |
+| `/dashboard/accommodations/[id]` | `src/app/dashboard/accommodations/[id]/page.tsx` |
+| `/dashboard/rooms` | `src/app/dashboard/rooms/page.tsx` |
+| `/dashboard/rooms/[id]` | `src/app/dashboard/rooms/[id]/page.tsx` |
+| `/dashboard/applications` | `src/app/dashboard/applications/page.tsx` |
+| `/dashboard/applications/new` | `src/app/dashboard/applications/new/page.tsx` |
+| `/dashboard/applications/[id]` | `src/app/dashboard/applications/[id]/page.tsx` |
+| `/dashboard/users` | `src/app/dashboard/users/page.tsx` |
+| `/dashboard/users/[id]` | `src/app/dashboard/users/[id]/page.tsx` |
+| `/dashboard/billing` | `src/app/dashboard/billing/page.tsx` |
+| `/dashboard/billing/[id]` | `src/app/dashboard/billing/[id]/page.tsx` |
+| `/dashboard/reports` | `src/app/dashboard/reports/page.tsx` |
+| `/dashboard/settings` | `src/app/dashboard/settings/page.tsx` |
 
 ---
 

@@ -1,6 +1,4 @@
-// import fonts here for better performance 
-// only include the weights you really use in the project to keep font loading fast.
-
+import type { Metadata } from "next";
 import { Poppins, Sora, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -28,13 +26,13 @@ const geistMono = Geist_Mono({
   weight: ['400', '500', '600', '700'],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "NestUP",
   description: "Project Description",
 };
 
 // add variable
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, }: { children: React.ReactNode;}) {
   return (
     <html lang="en" className={`${poppins.variable} ${geistMono.variable} ${geist.variable} ${sora.variable}`}>
       <body>
