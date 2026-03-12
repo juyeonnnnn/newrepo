@@ -12,18 +12,19 @@ const poppins = Poppins({
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-  weight: ['600'], // semibold
+  weight: ['700', ], // bold
 });
 
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  weight: ['400'],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist",
   subsets: ["latin"],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400'],
 });
 
 export const metadata: Metadata = {
