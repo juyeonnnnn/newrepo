@@ -1,27 +1,33 @@
 export const sampleDorms = [
   {
     id: 1,
-    name: "Maple Hall",
+    name: "Emerald Ladies Dormitory",
     type: "Studio Type Dormitory",
     components: "1 Bedroom 1 Bath",
     price: 12000,
     ratings: 4.3,
+    latitude: 14.167830153648898,
+    longitude: 121.24128459519063
   },
   {
     id: 2,
-    name: "Oakwood Apartments",
+    name: "CNY Ladies Dormitory",
     type: "Apartment Type",
     components: "2 Bedrooms 2 Baths",
     price: 18000,
     ratings: 4.7,
+    latitude: 14.167976974461903,
+    longitude: 121.24136549302906
   },
   {
     id: 3,
-    name: "Cedar Suites",
+    name: "Casa De Felicidad Dormitory",
     type: "Single Room",
     components: "1 Bedroom 1 Bath",
     price: 9000,
     ratings: 3.9,
+    latitude: 14.167703332122741,
+    longitude: 121.24113296022598
   },
   {
     id: 4,
