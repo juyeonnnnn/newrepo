@@ -18,7 +18,7 @@ This project is the **Frontend only**.
 ## Tech Stack
 
 - **Framework**: Next.js 16+ with App Router (`src/app/`)
-- **Language**: JavaScript (not TypeScript)
+- **Language**: TypeScript (`.ts` and `.tsx` files)
 - **Styling**: Tailwind CSS v4 — use Tailwind classes, no separate CSS files unless absolutely necessary
 - **Database/Auth**: Supabase (PostgreSQL under the hood)
 - **Package manager**: npm
@@ -99,10 +99,10 @@ import Button from "../../components/ui/Button";
 
 ### 4. Supabase Calls
 
-Never call Supabase directly inside a page or component. All database queries go through `src/services/`.
+While direct Supabase calls are allowed for simple, single-use component logic, it is **highly recommended** to place database queries in `src/services/` for reusability and cleaner code.
 
 ```js
-// In src/services/roomService.js — this is where Supabase is called
+// Preferred: In src/services/roomService.js
 import { supabase } from "@/lib/supabase/client";
 
 export async function getRooms() {
@@ -110,9 +110,11 @@ export async function getRooms() {
   return { data, error };
 }
 
-// In a component — use the service function, not supabase directly
+// Usage in component
 import { getRooms } from "@/services/roomService";
 ```
+
+Direct calls should be limited to logic that is unique to a single component and unlikely to be reused.
 
 ### 5. Client vs Server Components
 
@@ -127,6 +129,26 @@ import { getRooms } from "@/services/roomService";
 ### 7. One Component Per File
 
 Every component is its own file. The filename and the function name must match.
+
+---
+
+## Commit Message Standards
+
+Standardized commit messages help keep our history readable. Use the format: `<type>: <description>`
+
+| Type | When to use |
+|---|---|
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | Documentation changes |
+| `style` | Formatting, CSS, UI polish (no logic change) |
+| `refactor` | Code restructuring (no new feature/fix) |
+| `chore` | Maintenance (updates, config, file moves) |
+
+**Rules:**
+- Use lowercase for the description.
+- Use imperative mood ("add feat" not "added feat").
+- No period at the end.
 
 ---
 
