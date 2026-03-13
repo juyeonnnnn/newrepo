@@ -7,8 +7,8 @@ import NavBar from "@/components/ui/nav_bar/NavBar";
 import HousingCard from "@/components/ui/housing_cards/HousingCard";
 import { sampleDorms } from "@/lib/sample_dorm";
 import backgroundImg from "@/assets/housing_gallery/bg-image.png";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import L from "leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet"; // npm install react-leaflet leaflet
+import L from "leaflet"; // npm install --save-dev @types/leaflet
 import "leaflet/dist/leaflet.css";
 
 // custom function to create a Lucide MapPin icon with price label
