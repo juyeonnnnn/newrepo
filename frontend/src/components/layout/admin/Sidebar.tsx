@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { 
   LayoutDashboard, 
@@ -27,6 +27,14 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+
+  useEffect(() => {
+    const width = isCollapsed ? '80px' : '288px';
+    document.documentElement.style.setProperty('--sidebar-width', width);
+    return () => {
+      document.documentElement.style.removeProperty('--sidebar-width');
+    };
+  }, [isCollapsed]);
 
   const [role, setRole] = useState<'landlord' | 'manager'>('manager');
 
