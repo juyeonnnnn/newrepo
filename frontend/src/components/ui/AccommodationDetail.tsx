@@ -228,7 +228,7 @@ export default function AccommodationDetail({ accommodation }: { accommodation: 
                             )}
 
                             {/* Matches your preferences */}
-                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: "#fff", border: "1px solid #e7e5e4", borderRadius: "14px", padding: "12px 16px", gap: "8px" }}>
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: "#F4F1EA", border: "1px solid #e7e5e4", borderRadius: "14px", padding: "12px 16px", gap: "8px" }}>
                                 <span style={{ ...P, fontSize: "0.875rem", fontWeight: 600, color: "#1c1917" }}>Matches your preferences</span>
                                 <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
                                     <Image src="/images/occupants.png" alt="Occupants" width={20} height={20} style={{ objectFit: "contain", opacity: 0.6 }} onError={(e) => (e.currentTarget.style.display = "none")} />

@@ -35,7 +35,7 @@ export default function BookingPanel({ monthlyRate, accommodationId, rating, rev
     return (
         <div style={{
             ...P,
-            backgroundColor: "#ffffff",
+            backgroundColor: "#F4F1EA",
             border: "1px solid #e7e5e4",
             borderRadius: "20px",
             padding: "24px",
