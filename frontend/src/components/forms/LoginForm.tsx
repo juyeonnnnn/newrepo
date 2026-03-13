@@ -2,7 +2,6 @@
 'use client';
 import { useState } from "react";
 import Image from "next/image";
-import smile_face from"@/assets/landing_page/smile_face.png";
 
 export default function LoginForm() {
 
@@ -19,15 +18,7 @@ export default function LoginForm() {
 
                     {/* NESTUP */}
                     <div className="flex justify-center items-center gap-2 mb-10">
-                        <Image  
-                            src={smile_face}
-                            alt="smile_face"
-                            width={50}
-                            height={10}
-                        />
-                        <div className="font-bold text-4xl">
-                            NESTUP
-                        </div>
+                        
                     </div>
 
                     {/* login /Signup toggle */}
