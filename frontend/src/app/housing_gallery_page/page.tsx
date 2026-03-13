@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { FilterIcon } from "lucide-react";
 import NavBar from "@/components/ui/nav_bar/NavBar";
+import HousingCard from "@/components/ui/housing_cards/HousingCard";
+import { sampleDorms } from "@/lib/sample_dorm";
 
 export default function Housing_Gallery_Page() {
   return (
@@ -15,7 +17,6 @@ export default function Housing_Gallery_Page() {
 
         {/* ================= FILTER BUTTON ================= */}
         <div className="p-1 flex justify-end">
-          {/* Only the button is clickable */}
           <Link href="/login">
             <button
               className="flex items-center gap-1 px-3 py-1.5 rounded-full
@@ -27,7 +28,7 @@ export default function Housing_Gallery_Page() {
           </Link>
         </div>
 
-        {/* ================= MAP (spans 2 rows) ================= */}
+        {/* ================= MAP ================= */}
         <div className="row-span-2 p-6">
 
           {/* map placeholder */}
@@ -38,21 +39,21 @@ export default function Housing_Gallery_Page() {
         </div>
 
 
-        {/* ================= HOUSING CARD AREA ================= */}
+        {/* ================= HOUSING AREA ================= */}
         <div className="overflow-y-auto p-6 hide-scrollbar">
 
           <div className="grid grid-cols-2 gap-6">
-
-            {/* housing card placeholders */}
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-            <div className="h-48 bg-gray-300 rounded-lg"></div>
-
+            {sampleDorms.map((dorm, index) => (
+              <HousingCard
+                key={index}
+                id={index}
+                name={dorm.name}
+                type={dorm.type}
+                components={dorm.components}
+                price={dorm.price}
+                ratings={dorm.ratings}
+              />
+            ))}
           </div>
 
         </div>
