@@ -1,4 +1,4 @@
-// src/components/ui/ReviewSummary.jsx
+// src/components/ui/ReviewSummary.tsx
 // Server Component
 
 const CATEGORIES = [
@@ -8,7 +8,12 @@ const CATEGORIES = [
     { label: "Value", score: 4.6 },
 ];
 
-export default function ReviewSummary({ rating, reviewCount }) {
+interface ReviewSummaryProps {
+    rating?: number;
+    reviewCount?: number;
+}
+
+export default function ReviewSummary({ rating, reviewCount }: ReviewSummaryProps) {
     if (!rating) return null;
 
     return (
@@ -21,7 +26,6 @@ export default function ReviewSummary({ rating, reviewCount }) {
                     {rating} · {reviewCount ?? 0} review{reviewCount !== 1 ? "s" : ""}
                 </h2>
             </div>
-
             <div className="grid grid-cols-2 gap-4">
                 {CATEGORIES.map(({ label, score }) => (
                     <div key={label} className="flex items-center gap-3 text-sm">
