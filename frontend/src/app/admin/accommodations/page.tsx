@@ -12,7 +12,7 @@ export default function PropertiesPage() {
 
   useEffect(() => {
     // Fetch and show enough items to demo scrolling
-    getAccommodations().then(data => {
+    getAccommodations().then((data: Accommodation[]) => {
       setProperties([...data, ...data, ...data, ...data]); // 12 items total
     });
   }, []);

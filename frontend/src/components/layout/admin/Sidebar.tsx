@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Logo from "@/components/ui/logo/Logo";
 import Image from "next/image";
+import smile_face from "@/assets/landing_page/smile_face1.svg";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -111,7 +112,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             onClick={() => setShowProfileMenu(!showProfileMenu)}
           >
             <div className="w-10 h-10 lg:w-11 lg:h-11 bg-gray-300 rounded-lg overflow-hidden flex-shrink-0 border-2 border-white shadow-sm">
-               <Image src="/_next/static/media/smile_face1.f977c298.svg" alt="User" width={44} height={44} className="object-cover" />
+               <Image src={smile_face} alt="User" width={44} height={44} className="object-cover" />
             </div>
             {!isCollapsed && (
               <div className="flex-1 min-w-0">

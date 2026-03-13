@@ -53,7 +53,7 @@ export default function PhotoUploadStep({ formData, onChange, errors }: PhotoUpl
       ];
       onChange({ ...formData, roomGalleries: newGalleries });
     }
-  }, [formData.rooms]);
+  }, [formData, onChange]);
 
   // Only render galleries for room types that actually exist in the rooms array
   const activeCapacities = Array.from(new Set((formData.rooms || []).map((r: any) => Number(r.capacity))));

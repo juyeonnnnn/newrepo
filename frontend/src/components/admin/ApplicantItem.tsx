@@ -1,4 +1,4 @@
-import { Applicant } from "@/services/adminService";
+import { Applicant } from "@/services/adminService";  
 import { User, Eye } from "lucide-react";
 
 export default function ApplicantItem({ applicant }: { applicant: Applicant }) {

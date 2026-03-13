@@ -2,7 +2,7 @@
 'use client';
 import { useState } from "react";
 import Image from "next/image";
-import smile_face from"@/assets/landing_page/smile_face.png";
+import smile_face from "@/assets/landing_page/smile_face1.svg";
 
 export default function LoginForm() {
 

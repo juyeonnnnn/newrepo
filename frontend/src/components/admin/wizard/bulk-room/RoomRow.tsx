@@ -17,12 +17,14 @@ const RoomRow = memo(({
   const [localPrice, setLocalPrice] = useState(room.price);
   const [localCapacity, setLocalCapacity] = useState(room.capacity);
 
-  // Sync with prop changes (e.g. from bulk updates)
-  useEffect(() => {
+  const [prevRoom, setPrevRoom] = useState(room);
+
+  if (room.name !== prevRoom.name || room.price !== prevRoom.price || room.capacity !== prevRoom.capacity) {
+    setPrevRoom(room);
     setLocalName(room.name);
     setLocalPrice(room.price);
     setLocalCapacity(room.capacity);
-  }, [room.name, room.price, room.capacity]);
+  }
 
   const handleBlur = (field: keyof Room, value: any) => {
     if (room[field] !== value) {

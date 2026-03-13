@@ -13,9 +13,16 @@ interface SuccessToastProps {
 export default function SuccessToast({ show, message, onClose, duration = 3000 }: SuccessToastProps) {
   const [isVisible, setIsVisible] = useState(false);
 
+  const [prevShow, setPrevShow] = useState(show);
+  if (show && !prevShow) {
+    setPrevShow(show);
+    setIsVisible(true);
+  } else if (!show && prevShow) {
+    setPrevShow(show);
+  }
+
   useEffect(() => {
     if (show) {
-      setIsVisible(true);
       const timer = setTimeout(() => {
         setIsVisible(false);
         setTimeout(onClose, 300); // Wait for exit animation

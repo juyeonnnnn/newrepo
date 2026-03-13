@@ -1,5 +1,5 @@
 import Image from "next/image";
-import smile_face from"@/assets/landing_page/smile_face1.svg";
+import smile_face from "@/assets/landing_page/smile_face1.svg";
 
 export default function Home() {
     return (

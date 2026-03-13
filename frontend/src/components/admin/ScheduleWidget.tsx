@@ -15,7 +15,7 @@ export default function ScheduleWidget({ events }: { events: ScheduleEvent[] }) 
   return (
     <div className="bg-white rounded-3xl p-6 lg:p-7 shadow-sm font-poppins">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg lg:text-xl font-bold font-sora text-foreground">Today's Schedule</h3>
+        <h3 className="text-lg lg:text-xl font-bold font-sora text-foreground">Today&apos;s Schedule</h3>
         <button className="bg-yellow-400 text-white rounded-xl p-1.5 hover:opacity-90 transition shadow-sm">
           <Plus size={18} />
         </button>

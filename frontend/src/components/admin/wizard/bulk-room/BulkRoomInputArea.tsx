@@ -35,7 +35,7 @@ export default function BulkRoomInputArea({ onGenerate, existingRoomNames }: Bul
   return (
     <div className="w-full lg:w-1/3 flex flex-col shrink-0">
        <div className="bg-white p-6 lg:p-8 rounded-[2rem] shadow-sm border border-gray-100 flex flex-col relative h-auto min-h-[400px] max-h-[550px]">
-          <h4 className="font-bold text-[#8A4242] text-xl font-sora mb-4 shrink-0">Bulk Add Rooms</h4>
+          <h4 className="font-bold text-[#8A4242] text-xl font-sora mb-4 shrink-0">Add Rooms</h4>
           
           {/* Validation Toast - Fixed at bottom of card above button */}
           {error && (
