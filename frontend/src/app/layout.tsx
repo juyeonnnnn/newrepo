@@ -12,7 +12,7 @@ const poppins = Poppins({
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-  weight: ['700', ], // bold
+  weight: ['600', '700', ], // semibold, bold
 });
 
 const geist = Geist({

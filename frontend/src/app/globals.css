@@ -8,6 +8,7 @@
   --secondary-red: #D67072;
 
   --NestUP-green: #7D9D74;
+  --NestUP-blue: #95BCDD;
 }
 
 @theme inline {
@@ -18,7 +19,7 @@
   --color-secondary-red: var(--secondary-red);
 
   --color-NestUP-green: var(--NestUP-green);
-
+  --color-NestUP-blue: var(--NestUP-blue);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
