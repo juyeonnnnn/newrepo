@@ -22,7 +22,7 @@ export async function getDormListings(
   const supabase = await createClient()
 
   let query = supabase
-    .from("dormitories")
+    .from("property")
     .select(`
       property_id,
       property_name,
@@ -78,7 +78,7 @@ export async function searchDorms(query: string): Promise<Property[]> {
   const searchTerm = `%${query.trim()}%`
 
   const { data, error } = await supabase
-    .from("dormitories")
+    .from("property")
     .select(`
       property_id,
       property_name,
