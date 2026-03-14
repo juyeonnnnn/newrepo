@@ -71,13 +71,13 @@ export default function DormManagerModal({ isOpen, onClose, onConfirm, propertyN
               <UserPlus size={32} />
             </div>
             <h3 className="text-2xl font-bold text-[#8A4242] font-sora mb-2 text-left">Manage Dorm Managers</h3>
-            <p className="text-sm text-gray-500 font-medium leading-relaxed mb-8 text-left">
+            <p className="text-sm text-gray-500 font-medium leading-relaxed mb-8 text-left font-poppins">
               Assign managers for <span className="font-bold text-[#8A4242]">{propertyName}</span>. They will have access to manage rooms and applications for this property.
             </p>
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Manager&apos;s Email Address</label>
+                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1 font-sora">Manager&apos;s Email Address</label>
                 <form onSubmit={handleAddEmail} className="relative flex gap-2">
                   <div className="relative flex-1">
                     <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9AC1D9]">
@@ -88,7 +88,7 @@ export default function DormManagerModal({ isOpen, onClose, onConfirm, propertyN
                       value={emailInput}
                       onChange={(e) => setEmailInput(e.target.value)}
                       placeholder="manager@nestup.com"
-                      className="w-full bg-[#F4F1EA] border border-gray-100 rounded-2xl py-4 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-[#9AC1D9]/20 transition-all font-medium text-sm"
+                      className="w-full bg-[#F4F1EA] border border-gray-100 rounded-2xl py-4 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-[#9AC1D9]/20 transition-all font-medium text-sm font-poppins"
                     />
                   </div>
                   <button 
@@ -104,7 +104,7 @@ export default function DormManagerModal({ isOpen, onClose, onConfirm, propertyN
               {/* Email List */}
               <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-1">
                 {managerEmails.map((email) => (
-                  <div key={email} className="flex items-center justify-between bg-gray-50 p-3 px-4 rounded-xl border border-gray-100 animate-in slide-in-from-left-2 duration-200">
+                  <div key={email} className="flex items-center justify-between bg-gray-50 p-3 px-4 rounded-xl border border-gray-100 animate-in slide-in-from-left-2 duration-200 font-poppins">
                     <span className="text-sm font-semibold text-gray-600 truncate mr-4">{email}</span>
                     <button onClick={() => removeEmail(email)} className="text-red-300 hover:text-red-500 transition-colors">
                       <Trash2 size={16} />
@@ -112,7 +112,7 @@ export default function DormManagerModal({ isOpen, onClose, onConfirm, propertyN
                   </div>
                 ))}
                 {managerEmails.length === 0 && !emailInput && (
-                   <p className="text-[11px] text-gray-300 italic text-center py-2 font-medium">No managers added yet.</p>
+                   <p className="text-[11px] text-gray-300 italic text-center py-2 font-medium font-poppins">No managers added yet.</p>
                 )}
               </div>
 
@@ -135,7 +135,7 @@ export default function DormManagerModal({ isOpen, onClose, onConfirm, propertyN
               <ShieldCheck size={40} />
             </div>
             <h3 className="text-2xl font-bold text-[#8A4242] font-sora mb-3">Final Confirmation</h3>
-            <p className="text-sm text-gray-500 font-medium leading-relaxed mb-6 max-w-[320px]">
+            <p className="text-sm text-gray-500 font-medium leading-relaxed mb-6 max-w-[320px] font-poppins">
               Confirm assigning the following as managers for <span className="font-bold text-[#8A4242]">{propertyName}</span>:
             </p>
             

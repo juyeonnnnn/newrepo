@@ -61,6 +61,8 @@ export function PropertyProvider({ children }: { children: React.ReactNode }) {
     });
 
     return () => { isMounted = false; };
+    // activeProperty is intentionally excluded to avoid infinite loops during property synchronization
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, role, router]); 
 
   return (

@@ -50,8 +50,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     { name: "Dashboard", icon: LayoutDashboard, href: activeProperty ? `/admin/p/${activeProperty.id}/dashboard` : "/admin", active: true, roles: ['landlord', 'manager'] },
     { name: "Properties", icon: Building2, href: "/admin/accommodations", active: false, roles: ['landlord'] },
     { name: "Rooms", icon: DoorOpen, href: "/admin/rooms", active: false, roles: ['landlord', 'manager'] },
-    { name: "Tenants", icon: Users, href: "/admin/users", active: false, roles: ['landlord', 'manager'] },
-    { name: "Managers", icon: UserCheck, href: "/admin/messages", active: false, roles: ['landlord'] },
+    { name: "Tenants", icon: Users, href: "/admin/users", active: false, roles: ['landlord'] },
+    { name: "Managers", icon: UserCheck, href: "/admin/managers", active: false, roles: ['landlord'] },
     { name: "Billing", icon: CreditCard, href: "/admin/billing", active: false, roles: ['landlord'] },
     { name: "Settings", icon: Settings, href: "/admin/settings", active: false, roles: ['landlord'] },
   ];

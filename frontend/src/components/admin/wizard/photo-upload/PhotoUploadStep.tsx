@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { X, Upload, SquarePlus } from "lucide-react";
 import ImageUploadModal from "./ImageUploadModal";
+import Image from "next/image";
 
 // --- Types ---
 interface RoomGallery {
@@ -118,7 +119,13 @@ export default function PhotoUploadStep({ formData, onChange, errors }: PhotoUpl
 
               {(formData.dormImages || []).map((url: string, i: number) => (
                  <div key={i} className="w-32 h-32 lg:w-40 lg:h-40 rounded-2xl overflow-hidden shadow-sm relative group shrink-0">
-                    <img src={url} alt={`Dorm ${i}`} className="w-full h-full object-cover" />
+                    <Image 
+                      src={url} 
+                      alt={`Dorm ${i}`} 
+                      fill 
+                      className="object-cover"
+                      unoptimized 
+                    />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                         <button onClick={() => removeImage('dorm', url)} className="bg-red-500 p-2 rounded-full text-white hover:scale-110 transition shadow-lg"><X size={16} /></button>
                     </div>
@@ -164,7 +171,13 @@ export default function PhotoUploadStep({ formData, onChange, errors }: PhotoUpl
 
                      {room.images.map((url: string, i: number) => (
                         <div key={i} className="w-24 h-24 lg:w-32 lg:h-32 bg-white rounded-2xl overflow-hidden shadow-sm relative group shrink-0">
-                           <img src={url} alt={`${room.type} ${i}`} className="w-full h-full object-cover" />
+                           <Image 
+                             src={url} 
+                             alt={`${room.type} ${i}`} 
+                             fill 
+                             className="object-cover"
+                             unoptimized 
+                           />
                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                               <button onClick={() => removeImage(room.type, url)} className="text-white bg-red-500 p-2 rounded-full cursor-pointer hover:scale-110 transition shadow-lg"><X size={14} /></button>
                            </div>

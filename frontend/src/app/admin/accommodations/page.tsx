@@ -5,10 +5,23 @@ import { Search, Plus, Home, X } from "lucide-react";
 import { getAllAccommodations, Accommodation } from "@/services/accommodationService";
 import PropertyItem from "@/components/admin/PropertyItem";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
+import PropertyQuickView from "@/components/admin/property-actions/PropertyQuickView";
 
-export default function PropertiesPage() {
+import { Suspense } from "react";
+
+function AccommodationsList() {
   const [properties, setProperties] = useState<Accommodation[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const viewId = searchParams.get("view");
+
+  const closeDrawer = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("view");
+    router.push(`/admin/accommodations?${params.toString()}`, { scroll: false });
+  };
 
   useEffect(() => {
     // Fetch and show enough items to demo scrolling
@@ -23,7 +36,7 @@ export default function PropertiesPage() {
   );
 
   return (
-    <div className="h-screen font-poppins flex flex-col p-4 lg:p-6 overflow-hidden bg-transparent">
+    <div className="h-screen font-poppins flex flex-col p-4 pt-2 lg:p-6 overflow-hidden bg-transparent">
       
       {/* Folder Tab Header */}
       <div className="flex items-end mb-0 ml-4 relative z-20 shrink-0">
@@ -49,7 +62,7 @@ export default function PropertiesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search property..." 
-              className="w-full bg-white rounded-full py-2 px-5 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-red/10 transition-all font-medium text-sm placeholder:text-gray-300"
+              className="w-full bg-white rounded-full py-2 px-5 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-red/10 transition-all font-medium text-sm placeholder:text-gray-300 font-poppins"
             />
             <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-NestUP-green text-white p-1.5 rounded-full hover:opacity-90 transition shadow-sm">
               <Search size={14} />
@@ -61,12 +74,12 @@ export default function PropertiesPage() {
         <div className="bg-white rounded-xl p-3 lg:p-5 flex-1 flex flex-col shadow-sm border border-gray-100/50 overflow-hidden">
           
           {/* Table Header (Desktop Only) - Aligned with Items */}
-          <div className="hidden md:flex items-center justify-between bg-primary-red text-white py-3 px-6 lg:px-8 rounded-lg mb-4 shrink-0 shadow-sm border-b border-white/10">
-            <span className="w-[25%] font-bold text-[11px] lg:text-xs font-sora tracking-wide uppercase">Dormitory</span>
-            <span className="flex-1 font-bold text-[11px] lg:text-xs font-sora tracking-wide uppercase px-4 text-center">Location</span>
-            <span className="w-[15%] font-bold text-[11px] lg:text-xs font-sora tracking-wide uppercase text-center">Capacity</span>
-            <span className="w-[15%] font-bold text-[11px] lg:text-xs font-sora tracking-wide uppercase text-center">Status</span>
-            <span className="w-[15%] font-bold text-[11px] lg:text-xs font-sora tracking-wide uppercase text-right">Action</span>
+          <div className="hidden md:flex items-center justify-between bg-primary-red text-white py-3 px-6 lg:px-8 rounded-lg mb-4 shrink-0 shadow-sm border-b border-white/10 font-sora">
+            <span className="w-[25%] font-bold text-xs tracking-wide uppercase">Dormitory</span>
+            <span className="flex-1 font-bold text-xs tracking-wide uppercase px-4 text-center">Location</span>
+            <span className="w-[15%] font-bold text-xs tracking-wide uppercase text-center">Capacity</span>
+            <span className="w-[15%] font-bold text-xs tracking-wide uppercase text-center">Status</span>
+            <span className="w-[15%] font-bold text-xs tracking-wide uppercase text-right">Action</span>
           </div>
 
           {/* List of Properties - SCROLLABLE AREA - FLEX-1 to fill the white box */}
@@ -93,6 +106,12 @@ export default function PropertiesPage() {
         </div>
       </div>
       
+      <PropertyQuickView 
+        propertyId={viewId}
+        onClose={closeDrawer}
+        properties={properties}
+      />
+
       <style jsx global>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 5px;
@@ -109,5 +128,20 @@ export default function PropertiesPage() {
         }
       `}</style>
     </div>
+  );
+}
+
+export default function PropertiesPage() {
+  return (
+    <Suspense fallback={
+      <div className="h-screen flex items-center justify-center bg-[#F4F1EA]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-primary-red border-t-transparent rounded-full animate-spin"></div>
+          <p className="font-sora font-bold text-primary-red">Loading properties...</p>
+        </div>
+      </div>
+    }>
+      <AccommodationsList />
+    </Suspense>
   );
 }

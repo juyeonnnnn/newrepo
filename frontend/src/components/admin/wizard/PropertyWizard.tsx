@@ -200,7 +200,7 @@ export default function PropertyWizard({ initialData, isEdit = false }: Property
   const handleSaveDraft = () => router.push("/admin/accommodations");
 
   return (
-    <div className="h-screen font-poppins flex flex-col p-4 lg:p-6 overflow-hidden bg-transparent">
+    <div className="h-screen font-poppins flex flex-col p-4 pt-2 lg:p-6 overflow-hidden bg-transparent">
       
       {/* Folder Tabs */}
       <div className="flex items-end mb-0 ml-4 relative z-20 shrink-0">

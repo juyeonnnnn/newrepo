@@ -6,6 +6,7 @@ import PropertyActionMenu from "./property-actions/PropertyActionMenu";
 import DormManagerModal from "./property-actions/DormManagerModal";
 import DeletePropertyModal from "./property-actions/DeletePropertyModal";
 import SuccessToast from "@/components/ui/SuccessToast";
+import { useRouter, useSearchParams } from "next/navigation";
 
 interface PropertyItemProps {
   property: Accommodation;
@@ -15,6 +16,15 @@ export default function PropertyItem({ property }: PropertyItemProps) {
   const [showManagerModal, setShowManagerModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [toast, setToast] = useState<{ show: boolean; message: string; isError?: boolean }>({ show: false, message: "" });
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  
+  const handleOpenQuickView = () => {
+    if (isDraft) return; // Don't show quick view for drafts
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("view", property.id);
+    router.push(`/admin/accommodations?${params.toString()}`, { scroll: false });
+  };
   
   const isDraft = property.status === 'Draft';
   // Check if occupied. In our mock, if capacity contains 'Full' or is not 0% (simplified logic for demo)
@@ -53,7 +63,10 @@ export default function PropertyItem({ property }: PropertyItemProps) {
 
   return (
     <>
-      <div className={`rounded-lg shadow-sm border p-2.5 lg:p-4 flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2 hover:shadow-md transition-all group font-poppins px-6 lg:px-8 ${isDraft ? 'bg-gray-50 border-dashed border-gray-300' : 'bg-white border-gray-100'}`}>
+      <div 
+        onClick={handleOpenQuickView}
+        className={`rounded-lg shadow-sm border p-2.5 lg:p-4 flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2 hover:shadow-md transition-all group font-poppins px-6 lg:px-8 cursor-pointer ${isDraft ? 'bg-gray-50 border-dashed border-gray-300' : 'bg-white border-gray-100'}`}
+      >
         
         {/* Property Name & Icon */}
         <div className="flex items-center gap-3 md:w-[25%] shrink-0">
@@ -93,7 +106,7 @@ export default function PropertyItem({ property }: PropertyItemProps) {
           {isDraft ? (
             <Link
               href="/admin/accommodations/new"
-              className="flex items-center gap-1.5 bg-primary-red/10 text-primary-red border border-primary-red/20 px-4 py-1.5 rounded-md text-[11px] lg:text-xs font-bold hover:bg-primary-red hover:text-white transition active:scale-95 shadow-sm whitespace-nowrap"
+              className="flex items-center gap-1.5 bg-NestUP-green/10 text-NestUP-green border border-NestUP-green/20 px-4 py-1.5 rounded-md text-xs font-bold hover:bg-NestUP-green hover:text-white transition active:scale-95 shadow-sm whitespace-nowrap font-sora uppercase tracking-tight"
             >
               Continue <ArrowRight size={12} />
             </Link>
@@ -101,15 +114,18 @@ export default function PropertyItem({ property }: PropertyItemProps) {
             <>
               <Link 
                 href={`/admin/accommodations/edit/${property.id}`}
+                onClick={(e) => e.stopPropagation()}
                 className="flex items-center gap-1.5 bg-[#9AC1D9] text-white px-4 py-1.5 rounded-md text-[11px] lg:text-xs font-bold hover:opacity-90 transition active:scale-95 shadow-sm whitespace-nowrap"
               >
                 Edit <Edit3 size={14} />
               </Link>
-              <PropertyActionMenu 
-                onManageManager={() => setShowManagerModal(true)}
-                onDelete={handleDeleteAttempt}
-                isOccupied={isOccupied}
-              />
+              <div onClick={(e) => e.stopPropagation()}>
+                <PropertyActionMenu 
+                  onManageManager={() => setShowManagerModal(true)}
+                  onDelete={handleDeleteAttempt}
+                  isOccupied={isOccupied}
+                />
+              </div>
             </>
           )}
         </div>

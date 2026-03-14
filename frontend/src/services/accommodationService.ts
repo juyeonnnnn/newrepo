@@ -4,6 +4,10 @@ export interface Accommodation {
   location: string;
   capacity: string;
   status: 'Active' | 'Under Renovation' | 'Full' | 'Inactive' | 'Draft';
+  dormImages?: string[];
+  gender?: string;
+  description?: string;
+  managers?: { name: string; email: string }[];
 }
 
 export const getAllAccommodations = async (): Promise<Accommodation[]> => {
@@ -15,6 +19,10 @@ export const getAllAccommodations = async (): Promise<Accommodation[]> => {
       location: 'Anos, Los Baños, Laguna',
       capacity: '82% Full',
       status: 'Active',
+      gender: 'Coed',
+      description: 'A premium student dormitory located near UPLB gate.',
+      dormImages: ["https://images.unsplash.com/photo-1555854817-5b2260d5bc66?auto=format&fit=crop&q=80&w=400"],
+      managers: [{ name: 'Maria Dela Cruz', email: 'maria@nestup.com' }]
     },
     {
       id: '2',
@@ -22,6 +30,9 @@ export const getAllAccommodations = async (): Promise<Accommodation[]> => {
       location: 'Batong Malake, Los Baños',
       capacity: '45% Full',
       status: 'Active',
+      gender: 'Female Only',
+      dormImages: ["https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&q=80&w=400"],
+      managers: []
     },
     {
       id: '3',
@@ -29,6 +40,9 @@ export const getAllAccommodations = async (): Promise<Accommodation[]> => {
       location: 'College, Laguna',
       capacity: '95% Full',
       status: 'Active',
+      gender: 'Male Only',
+      dormImages: ["https://images.unsplash.com/photo-1629831999902-3c32e987f2ff?auto=format&fit=crop&q=80&w=400"],
+      managers: [{ name: 'Juan Luna', email: 'juan@nestup.com' }]
     },
     {
       id: '4',
@@ -38,6 +52,23 @@ export const getAllAccommodations = async (): Promise<Accommodation[]> => {
       status: 'Draft',
     }
   ];
+};
+
+export const exportPropertyToCSV = (property: Accommodation) => {
+  const headers = ["Property Name", "Location", "Status", "Capacity", "Gender"];
+  const row = [property.name, property.location, property.status, property.capacity, property.gender || "—"];
+  
+  const csvContent = "data:text/csv;charset=utf-8," 
+    + headers.join(",") + "\n"
+    + row.join(",");
+
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", `${property.name.replace(/\s+/g, '_')}_details.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 };
 
 export const getAccommodationById = async (id: string): Promise<any> => {
