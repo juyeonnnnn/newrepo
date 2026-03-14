@@ -1,0 +1,44 @@
+name: System CI (Full Monorepo)
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  lint-and-build:
+    name: Lint and Build All
+    runs-on: ubuntu-latest
+    
+    # Environment variables needed for the Frontend build
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      # Add this if your backend services need it for tests/builds
+      # SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install Dependencies
+        # Installs everything for the whole monorepo
+        run: npm ci
+
+      - name: Run Linting (All Workspaces)
+        # This will run 'npm run lint' in both frontend and backend
+        run: npm run lint
+
+      - name: Run Build (All Workspaces)
+        # This will build the Next.js app and any backend build scripts
+        run: npm run build
