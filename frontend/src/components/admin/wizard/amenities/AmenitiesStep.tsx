@@ -12,7 +12,7 @@ const AMENITY_GROUPS = [
   {
     label: "Rules & Policies",
     key: "rules",
-    items: ["Pet-Friendly", "Curfew", "Visitors Allowed", "Overnight Guests", "Quiet Hours", "No Smoking", "No Cooking"],
+    items: ["Accepting Transient Stayers", "Pet-Friendly", "Curfew", "Visitors Allowed", "Overnight Guests", "Quiet Hours", "No Smoking", "No Cooking"],
   },
   {
     label: "Near Landmarks",

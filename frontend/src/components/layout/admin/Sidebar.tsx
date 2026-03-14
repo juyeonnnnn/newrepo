@@ -14,11 +14,17 @@ import {
   Settings,
   CreditCard,
   Target,
-  X
+  X,
+  Building2,
+  Users2Icon,
+  UserCheck
 } from "lucide-react";
 import Logo from "@/components/ui/logo/Logo";
 import Image from "next/image";
 import smile_face from "@/assets/landing_page/smile_face1.svg";
+import { useProperty } from "@/context/PropertyContext";
+import PropertySwitcher from "./PropertySwitcher";
+import { CheckBadgeIcon } from "@heroicons/react/24/outline";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -28,6 +34,9 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const { role, setRole, activeProperty, properties, switchProperty } = useProperty();
+  
+  // Removed redundant switchState
 
   useEffect(() => {
     const width = isCollapsed ? '80px' : '288px';
@@ -37,21 +46,24 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     };
   }, [isCollapsed]);
 
-  const [role, setRole] = useState<'landlord' | 'manager'>('manager');
-
   const menuItems = [
-    { name: "Dashboard", icon: LayoutDashboard, href: "/admin", active: true, roles: ['landlord', 'manager'] },
+    { name: "Dashboard", icon: LayoutDashboard, href: activeProperty ? `/admin/p/${activeProperty.id}/dashboard` : "/admin", active: true, roles: ['landlord', 'manager'] },
+    { name: "Properties", icon: Building2, href: "/admin/accommodations", active: false, roles: ['landlord'] },
     { name: "Rooms", icon: DoorOpen, href: "/admin/rooms", active: false, roles: ['landlord', 'manager'] },
     { name: "Tenants", icon: Users, href: "/admin/users", active: false, roles: ['landlord', 'manager'] },
-    { name: "Messages", icon: MessageSquare, href: "/admin/messages", active: false, roles: ['landlord', 'manager'] },
+    { name: "Managers", icon: UserCheck, href: "/admin/messages", active: false, roles: ['landlord'] },
     { name: "Billing", icon: CreditCard, href: "/admin/billing", active: false, roles: ['landlord'] },
     { name: "Settings", icon: Settings, href: "/admin/settings", active: false, roles: ['landlord'] },
   ];
 
   const filteredItems = menuItems.filter(item => item.roles.includes(role));
+  
+  // Removed redundant switch handlers
 
   return (
     <>
+      {/* Redundant modal removed */}
+
       {/* Mobile Overlay */}
       {isOpen && (
         <div 
@@ -87,19 +99,28 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           )}
         </div>
 
+        {/* Property Switcher - Accessible to both roles now */}
+        {!isCollapsed && <PropertySwitcher />}
+        
+        {isCollapsed && (
+          <button onClick={() => setIsCollapsed(false)} className="mx-auto mb-6 w-10 h-10 bg-[#F4F1EA] rounded-xl flex items-center justify-center text-gray-400 hover:text-primary-red transition-colors">
+            <Building2 size={20} />
+          </button>
+        )}
+
         {/* Nav Items */}
         <nav className="flex-1 space-y-4">
           {filteredItems.map((item) => (
             <Link 
               key={item.name} 
               href={item.href}
-              className={`flex items-center gap-4 py-3 px-4 rounded-xl transition font-bold ${
+              className={`flex items-center gap-4 py-3 px-4 rounded-xl transition font-bold group ${
                 item.active 
                   ? "bg-white text-black shadow-sm" 
                   : "text-gray-500 hover:bg-gray-100/50"
               }`}
             >
-              <item.icon size={22} className={item.active ? "text-primary-red" : ""} />
+              <item.icon size={22} className={item.active ? "text-primary-red" : "group-hover:text-primary-red transition-colors"} />
               {(!isCollapsed || (isOpen && !isCollapsed)) && <span className="text-base font-sora tracking-tight">{item.name}</span>}
             </Link>
           ))}
@@ -117,34 +138,46 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             {!isCollapsed && (
               <div className="flex-1 min-w-0">
                 <h4 className="font-bold text-xs lg:text-sm truncate font-sora">Name</h4>
-                <p className="text-[10px] lg:text-xs text-gray-500 truncate capitalize font-poppins">{role.replace('-', ' ')}</p>
+                <p className="text-[10px] lg:text-xs text-gray-500 truncate capitalize font-poppins">{role ? role.replace('-', ' ') : 'Manager'}</p>
                 <p className="text-[10px] text-gray-400 truncate font-poppins font-semibold">hello123@gmail.com</p>
               </div>
             )}
           </div>
 
-          {/* Floating Menu Placeholder */}
+          {/* Floating Menu - Refined per screenshot */}
           {showProfileMenu && (!isCollapsed || isOpen) && (
-            <div className="absolute bottom-full left-0 mb-2 w-full bg-white rounded-2xl shadow-xl p-4 z-50 animate-in fade-in slide-in-from-bottom-2">
-              <h5 className="text-[10px] font-bold text-gray-400 mb-2 px-2 font-sora uppercase tracking-widest">Switch View</h5>
-              <div className="space-y-2">
+            <div className="absolute bottom-full left-0 mb-4 w-full bg-white rounded-[1.5rem] shadow-2xl p-5 z-50 animate-in fade-in slide-in-from-bottom-4 duration-300 border border-gray-50">
+              
+              <h5 className="text-[10px] font-bold text-gray-400 mb-2 px-1 font-sora uppercase tracking-widest">Dev Role Switch</h5>
+              
+              {role === 'landlord' ? (
                 <button 
-                  onClick={() => setRole('manager')}
-                  className={`w-full text-left px-2 py-1.5 text-xs font-bold rounded-lg transition font-sora ${role === 'manager' ? 'bg-gray-100 text-primary-red' : 'text-gray-600 hover:bg-gray-50'}`}
+                  onClick={() => { 
+                    setRole('manager'); 
+                    setShowProfileMenu(false);
+                    switchProperty(null); // Triggers auto-selection
+                  }}
+                  className="w-full text-left px-1 py-1.5 text-xs font-bold text-gray-600 hover:text-primary-red transition font-sora mb-2"
                 >
-                  Dorm Manager View
+                  To Manager View
                 </button>
+              ) : (
                 <button 
-                  onClick={() => setRole('landlord')}
-                  className={`w-full text-left px-3 py-1.5 text-xs font-bold rounded-lg transition font-sora ${role === 'landlord' ? 'bg-gray-100 text-primary-red' : 'text-gray-600 hover:bg-gray-50'}`}
+                  onClick={() => { 
+                    setRole('landlord'); 
+                    setShowProfileMenu(false);
+                    switchProperty(null); // Return to global
+                  }}
+                  className="w-full text-left px-1 py-1.5 text-xs font-bold text-gray-600 hover:text-primary-red transition font-sora mb-2"
                 >
-                  Landlord View
+                  To Landlord View
                 </button>
-                <hr className="my-2 border-gray-100" />
-                <button className="w-full text-left px-2 py-1.5 text-xs font-bold text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2 transition font-sora">
-                  <LogOut size={16} /> Logout
-                </button>
-              </div>
+              )}
+
+              <div className="h-[1px] bg-gray-100 my-3" />
+              <button className="w-full text-left px-1 text-xs font-bold text-gray-600 hover:text-primary-red transition font-sora flex items-center gap-2">
+                <LogOut size={16} /> Logout
+              </button>
             </div>
           )}
         </div>

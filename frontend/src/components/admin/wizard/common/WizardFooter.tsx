@@ -7,9 +7,10 @@ interface WizardFooterProps {
   onBack: () => void;
   onSaveDraft: () => void;
   isNextDisabled?: boolean;
+  isEdit?: boolean;
 }
 
-export default function WizardFooter({ currentStep, totalSteps, onNext, onBack, onSaveDraft, isNextDisabled = false }: WizardFooterProps) {
+export default function WizardFooter({ currentStep, totalSteps, onNext, onBack, onSaveDraft, isNextDisabled = false, isEdit = false }: WizardFooterProps) {
   return (
     <div className="px-6 lg:px-8 pb-5 pt-3 shrink-0">
       <div className="flex gap-4 items-center justify-center mb-4">
@@ -30,7 +31,7 @@ export default function WizardFooter({ currentStep, totalSteps, onNext, onBack, 
               : 'bg-[#7D9D74] text-white hover:opacity-95 active:scale-[0.98]'
           }`}
         >
-          {currentStep === totalSteps ? "Submit" : "Next"}
+          {currentStep === totalSteps ? (isEdit ? "Update Record" : "Submit") : "Next"}
         </button>
       </div>
       <div className="flex justify-center">

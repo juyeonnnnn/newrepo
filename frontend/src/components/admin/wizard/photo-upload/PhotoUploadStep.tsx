@@ -142,7 +142,7 @@ export default function PhotoUploadStep({ formData, onChange, errors }: PhotoUpl
           {activeGalleries.map((room) => (
             <div key={room.type} className="bg-white rounded-[1.5rem] lg:rounded-[2rem] p-5 lg:p-10 border border-gray-100 transition-all shadow-sm hover:shadow-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:gap-4 mb-8 border-b border-gray-50 pb-6">
-                <span className="bg-[#9AC1D9]/15 text-[#5A9AB5] px-4 lg:px-6 py-2 lg:py-2.5 rounded-xl lg:rounded-2xl font-bold font-sora text-xs lg:text-sm tracking-wide shadow-sm uppercase w-fit">
+                <span className={`${room.type === 'Solo' ? 'bg-[#9AC1D9] text-white shadow-md' : 'bg-[#9AC1D9]/15 text-[#5A9AB5]'} px-4 lg:px-6 py-2 lg:py-2.5 rounded-xl lg:rounded-2xl font-bold font-sora text-xs lg:text-sm tracking-wide shadow-sm uppercase w-fit`}>
                    {room.type} GALLERY
                 </span>
                 <span className="text-[10px] font-bold text-gray-300 tracking-widest uppercase">

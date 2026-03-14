@@ -9,9 +9,10 @@ import ClearAllModal from "./ClearAllModal";
 interface BulkRoomReviewTableProps {
   rooms: Room[];
   updateRooms: (rooms: Room[]) => void;
+  isEdit?: boolean;
 }
 
-export default function BulkRoomReviewTable({ rooms, updateRooms }: BulkRoomReviewTableProps) {
+export default function BulkRoomReviewTable({ rooms, updateRooms, isEdit = false }: BulkRoomReviewTableProps) {
   const [showClearModal, setShowClearModal] = useState(false);
 
   const removeRoom = useCallback((id: string) => {
@@ -68,6 +69,7 @@ export default function BulkRoomReviewTable({ rooms, updateRooms }: BulkRoomRevi
                           room={room} 
                           onEdit={handleInlineEdit} 
                           onRemove={removeRoom} 
+                          isEdit={isEdit}
                         />
                       ))}
                     </tbody>

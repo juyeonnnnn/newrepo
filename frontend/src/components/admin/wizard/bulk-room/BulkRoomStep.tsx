@@ -10,9 +10,10 @@ interface BulkRoomStepProps {
   formData: any;
   onChange: (data: any) => void;
   errors: Record<string, string>;
+  isEdit?: boolean;
 }
 
-export default function BulkRoomStep({ formData, onChange, errors }: BulkRoomStepProps) {
+export default function BulkRoomStep({ formData, onChange, errors, isEdit = false }: BulkRoomStepProps) {
   const rooms: Room[] = formData.rooms || [];
 
   const updateRooms = (newRooms: Room[]) => {
@@ -36,7 +37,7 @@ export default function BulkRoomStep({ formData, onChange, errors }: BulkRoomSte
         />
 
         {/* Right Side: Review Table */}
-        <BulkRoomReviewTable rooms={rooms} updateRooms={updateRooms} />
+        <BulkRoomReviewTable rooms={rooms} updateRooms={updateRooms} isEdit={isEdit} />
 
       </div>
 

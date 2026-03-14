@@ -7,17 +7,16 @@ interface DocumentsStepProps {
   formData: any;
   onChange: (data: any) => void;
   errors: Record<string, string>;
+  isEdit?: boolean;
 }
 
-export default function DocumentsStep({ formData, onChange, errors }: DocumentsStepProps) {
+export default function DocumentsStep({ formData, onChange, errors, isEdit = false }: DocumentsStepProps) {
   const idInputRef = useRef<HTMLInputElement>(null);
   const docInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, field: string) => {
     const file = e.target.files?.[0];
     if (file) {
-      // In a real app, you'd upload this to Supabase storage
-      // For now, we'll simulate it with a URL
       const url = URL.createObjectURL(file);
       onChange({ ...formData, [field]: url, [`${field}Name`]: file.name });
     }
@@ -35,8 +34,8 @@ export default function DocumentsStep({ formData, onChange, errors }: DocumentsS
         <div className="space-y-4">
           <label className="block text-sm font-bold text-gray-700 font-sora">Upload Valid ID</label>
           <div 
-            onClick={() => idInputRef.current?.click()}
-            className={`cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all flex flex-col items-center justify-center gap-3 bg-gray-50/50 hover:bg-gray-100/50 ${formData.idDocument ? 'border-[#7D9D74] bg-[#7D9D74]/5' : 'border-gray-100'}`}
+            onClick={isEdit ? undefined : () => idInputRef.current?.click()}
+            className={`cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all flex flex-col items-center justify-center gap-3 bg-gray-50/50 hover:bg-gray-100/50 ${formData.idDocument ? 'border-[#7D9D74] bg-[#7D9D74]/5' : 'border-gray-100'} ${isEdit ? 'cursor-not-allowed opacity-80' : ''}`}
           >
             <input 
               type="file" 
@@ -61,11 +60,14 @@ export default function DocumentsStep({ formData, onChange, errors }: DocumentsS
               <p className="text-[13px] font-bold font-sora text-gray-800 break-all line-clamp-2">
                 {formData.idDocumentName ? (
                   formData.idDocumentName
+                ) : isEdit ? (
+                  <span className="text-gray-400 italic">Document Uploaded</span>
                 ) : (
                   <>Click to upload <span className="text-[#9AC1D9]">Document</span></>
                 )}
               </p>
-              {!formData.idDocument && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1 opacity-60">Valid ID (PDF, JPG, PNG)</p>}
+              {!formData.idDocument && !isEdit && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1 opacity-60">Valid ID (PDF, JPG, PNG)</p>}
+              {isEdit && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1 opacity-60 italic">Documents cannot be changed</p>}
             </div>
           </div>
           {errors.idDocument && <p className="text-[11px] text-red-500 font-bold ml-4">{errors.idDocument}</p>}
@@ -75,8 +77,8 @@ export default function DocumentsStep({ formData, onChange, errors }: DocumentsS
         <div className="space-y-4">
           <label className="block text-sm font-bold text-gray-700 font-sora">Upload Verification Document</label>
           <div 
-            onClick={() => docInputRef.current?.click()}
-            className={`cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all flex flex-col items-center justify-center gap-3 bg-gray-50/50 hover:bg-gray-100/50 ${formData.verificationDocument ? 'border-[#7D9D74] bg-[#7D9D74]/5' : 'border-gray-100'}`}
+            onClick={isEdit ? undefined : () => docInputRef.current?.click()}
+            className={`cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all flex flex-col items-center justify-center gap-3 bg-gray-50/50 hover:bg-gray-100/50 ${formData.verificationDocument ? 'border-[#7D9D74] bg-[#7D9D74]/5' : 'border-gray-100'} ${isEdit ? 'cursor-not-allowed opacity-80' : ''}`}
           >
             <input 
               type="file" 
@@ -101,11 +103,14 @@ export default function DocumentsStep({ formData, onChange, errors }: DocumentsS
               <p className="text-[13px] font-bold font-sora text-gray-800 break-all line-clamp-2">
                 {formData.verificationDocumentName ? (
                   formData.verificationDocumentName
+                ) : isEdit ? (
+                   <span className="text-gray-400 italic">Document Uploaded</span>
                 ) : (
                   <>Click to upload <span className="text-[#9AC1D9]">Document</span></>
                 )}
               </p>
-              {!formData.verificationDocument && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1 opacity-60">Verification (PDF, JPG, PNG)</p>}
+              {!formData.verificationDocument && !isEdit && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1 opacity-60">Verification (PDF, JPG, PNG)</p>}
+              {isEdit && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1 opacity-60 italic">Documents cannot be changed</p>}
             </div>
           </div>
           {errors.verificationDocument && <p className="text-[11px] text-red-500 font-bold ml-4">{errors.verificationDocument}</p>}
