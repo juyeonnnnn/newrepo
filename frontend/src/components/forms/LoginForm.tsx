@@ -1,82 +1,76 @@
-// Login: Main Wireframe
-'use client';
-import { useState } from "react";
-import Image from "next/image";
+'use client'
 
 export default function LoginForm() {
 
-    // login/signup toggle
-    const [activeTab, setActiveTab] = useState("login");
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    const formData = new FormData(e.currentTarget)
+
+    const email = formData.get("email")
+    const password = formData.get("password")
+
+    console.log({ email, password })
+    }
 
     return (
-        <div className="bg-background min-h-screen flex items-center justify-center">
-            
-            <div className="flex flex-row bg-white rounded-2xl p-10 shadow-2xl w-[90%] h-175 gap-8">
-                
-                {/* form */}
-                <div className="flex-1 px-20">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
 
-                    {/* NESTUP */}
-                    <div className="flex justify-center items-center gap-2 mb-10">
-                        
-                    </div>
+        <h1 className="font-sora font-bold text-4xl">
+            Log In
+        </h1>
 
-                    {/* login /Signup toggle */}
-                    <div className="flex w-full mb-6 border rounded-full overflow-hidden">
+        {/* EMAIL */}
+        <input
+            name="email"
+            type="email"
+            required
+            placeholder="E-mail Address"
+            className="w-full px-4 py-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary-red"
+        />
 
-                        <button
-                            onClick={() => setActiveTab("login")}
-                            className={`flex-1 text-center py-3 font-semibold transition
-                            ${
-                                activeTab === "login"
-                                ? "bg-primary-red text-whiite"
-                                : "bg-background text-primary-red"
-                            }`} 
-                            >
-                            Log In
-                        </button>
-                        <button
-                            onClick={() => setActiveTab("signup")}
-                            className={`flex-1 text-center py-3 font-semibold transition"
-                            ${
-                                activeTab === "signup"
-                                ? "bg-primary-red text-whiite"
-                                : "bg-background text-primary-red"
-                            }`}
-                            >
-                            Sign Up
-                        </button>
+        {/* PASSWORD */}
+        <input
+            name="password"
+            type="password"
+            required
+            placeholder="Password"
+            className="w-full px-4 py-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary-red"
+        />
 
-                    </div>
-
-                    {/* Example conditional content */}
-                    {activeTab === "login" ? (
-                        <div>Login Form Here</div>
-                    ) : (
-                        <div>Signup Form Here</div>
-                    )}
-
-                    {/* Log in  */}
-
-                    {/* email address textbox */}
-
-                    {/* password textbox */}
-
-                    {/* forgot password link */}
-
-                    {/* log in button */}
-
-                    {/* ----- OR ----- */}
-
-                    {/* Continue with Google */}
-
-                </div>
-
-                {/* video */}
-                <div className="flex-1 border bg-gray-200">
-
-                </div>
-            </div>
+        {/* FORGOT PASSWORD */}
+        <div className="flex justify-end">
+            <button
+            type="button"
+            className="text-sm text-primary-red underline"
+            >
+            Forgot Password?
+            </button>
         </div>
+
+        {/* LOGIN BUTTON */}
+        <button
+            type="submit"
+            className="w-full py-3 bg-primary-red text-white font-sora font-semibold rounded-full hover:opacity-90 transition"
+        >
+            Log In
+        </button>
+
+        {/* DIVIDER */}
+        <div className="flex items-center gap-4">
+            <div className="flex-1 h-px bg-gray-300" />
+            <span className="text-sm text-gray-500">OR</span>
+            <div className="flex-1 h-px bg-gray-300" />
+        </div>
+
+        {/* GOOGLE */}
+        <button
+            type="button"
+            className="w-full py-3 border rounded-full hover:bg-gray-50 transition"
+        >
+            Continue with Google
+        </button>
+
+    </form>
     )
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import cancel from "@/assets/icons/cancel.svg";
 import { Icon } from "@iconify/react";
@@ -10,6 +11,8 @@ type ModalProps = {
 export default function LoginModal({ onClose }: ModalProps) {
 
     const [hovered, setHovered] = useState<"student" | "manager" | null>(null);
+
+    const router = useRouter();
 
     return (
     <div className="fixed inset-0 flex items-center justify-center bg-background/60 backdrop-blur-sm z-50 px-4">
@@ -37,6 +40,7 @@ export default function LoginModal({ onClose }: ModalProps) {
 
             <div className="flex-1 flex justify-center items-center gap-15 px-12">
                 <button 
+                    onClick={() => router.push("/login")}
                     onMouseEnter={() => setHovered("student")}
                     onMouseLeave={() => setHovered(null)}
                     className={`
@@ -60,6 +64,7 @@ export default function LoginModal({ onClose }: ModalProps) {
                 
 
                 <button 
+                    onClick={() => router.push("/login")}
                     onMouseEnter={() => setHovered("manager")}
                     onMouseLeave={() => setHovered(null)}
                     className={`
