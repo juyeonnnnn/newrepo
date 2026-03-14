@@ -1,6 +1,13 @@
 'use client'
+import { useRouter } from "next/navigation"
 
-export default function SignupForm() {
+type Props = {
+    onSuccess: () => void
+}
+
+export default function SignupForm({ onSuccess }: Props) {
+
+    const router = useRouter()
 
     function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
@@ -11,6 +18,8 @@ export default function SignupForm() {
         const password = formData.get("password")
 
         console.log({ email, password })
+
+        onSuccess()
     }
 
     return (

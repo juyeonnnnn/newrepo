@@ -4,10 +4,11 @@ import { useState } from "react"
 import Logo from "@/components/ui/logo/Logo"
 import LoginForm from "@/components/forms/LoginForm"
 import SignupForm from "@/components/forms/SignupForm"
+import VerifyEmail from "@/components/forms/VerifyEmail"
 
 export default function LoginPage() {
 
-    const [activeTab, setActiveTab] = useState<"login" | "signup">("login")
+    const [view, setView] = useState<"login" | "signup" | "verify">("login")
 
     return (
     <div className="bg-white min-h-screen flex items-center justify-center">
@@ -18,17 +19,22 @@ export default function LoginPage() {
         <div className="flex-1 px-20">
 
             {/* Logo */}
-            <div className="flex justify-center items-center mb-10">
+            <div
+                className={`flex items-center mb-10 ${
+                view === "verify" ? "justify-start" : "justify-center"
+                }`}
+            >
                 <Logo />
             </div>
 
           {/* TOGGLE */}
+        {view !== "verify" && (
             <div className="flex w-full mb-8 border rounded-full overflow-hidden">
 
             <button
-                onClick={() => setActiveTab("login")}
+                onClick={() => setView("login")}
                 className={`flex-1 py-3 font-sora font-bold transition
-                ${activeTab === "login"
+                ${view === "login"
                     ? "bg-primary-red text-white"
                     : "bg-background text-primary-red"}
                 `}>
@@ -36,9 +42,9 @@ export default function LoginPage() {
             </button>
 
             <button
-                onClick={() => setActiveTab("signup")}
+                onClick={() => setView("signup")}
                 className={`flex-1 py-3 font-sora font-bold transition
-                ${activeTab === "signup"
+                ${view === "signup"
                     ? "bg-primary-red text-white"
                     : "bg-background text-primary-red"}
                 `}>
@@ -46,9 +52,11 @@ export default function LoginPage() {
             </button>
 
             </div>
-
+        )}
             {/* FORM SWITCH */}
-            {activeTab === "login" ? <LoginForm /> : <SignupForm />}
+            {view === "login" && <LoginForm />}
+            {view === "signup" && <SignupForm onSuccess={() => setView("verify")} />}
+            {view === "verify" && <VerifyEmail />}
 
         </div>
 
