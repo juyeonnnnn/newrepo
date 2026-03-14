@@ -7,6 +7,7 @@ propertyRules = ["No overnight visitors", "Curfew at 10PM", "No cooking", "No lo
 
 def generatePropertyRules():
   with open("property_rules.csv", "w") as file:
+      file.write("property_id,rules_and_policy\n")
       for element in propertyIds:
         ruleAmount = random.randint(1,3)
         rules = random.sample(propertyRules, ruleAmount)
@@ -18,6 +19,7 @@ def generatePropertyRules():
 
 def generatePropertyAmenities():
   with open("property_amenities.csv", "w") as file:
+    file.write("property_id,amenity_id\n")
     for element in propertyIds:
       amenityAmount = random.randint(1, len(amenityIds))
       amenities = random.sample(amenityIds, amenityAmount)
@@ -27,5 +29,5 @@ def generatePropertyAmenities():
   pass
 
 
-# generatePropertyRules()
-# generatePropertyAmenities()
+generatePropertyRules()
+generatePropertyAmenities()
