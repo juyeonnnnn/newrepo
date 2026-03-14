@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children, }: { children: React.ReactNode;}) {
   return (
     <html lang="en" className={`${poppins.variable} ${geistMono.variable} ${geist.variable} ${sora.variable}`}>
-      <body>
+      <body suppressHydrationWarning>
         {children}
       </body>
     </html>

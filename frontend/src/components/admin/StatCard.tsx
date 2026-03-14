@@ -1,7 +1,10 @@
 import { StatData } from "@/services/adminService";
 import { Users, ChevronRight } from "lucide-react";
+import { useProperty } from "@/context/PropertyContext";
 
 export default function StatCard({ stat }: { stat: StatData }) {
+  const { activeProperty } = useProperty();
+  
   if (stat.type === 'occupancy') {
     return (
       <div className="bg-white rounded-3xl p-5 lg:p-6 shadow-sm flex items-center gap-4 lg:gap-6 flex-1 border border-gray-100 font-poppins">
@@ -19,7 +22,7 @@ export default function StatCard({ stat }: { stat: StatData }) {
               cx="50"
               cy="50"
               r="40"
-              stroke="var(--primary-red)"
+              stroke="#7D9D74"
               strokeWidth="10"
               fill="transparent"
               strokeDasharray={2 * Math.PI * 40}
@@ -27,14 +30,20 @@ export default function StatCard({ stat }: { stat: StatData }) {
               strokeLinecap="round"
             />
           </svg>
-          <span className="absolute font-bold text-lg lg:text-2xl font-sora left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">{stat.value}</span>
+          <span className="absolute font-bold text-lg lg:text-2xl font-sora left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#171717]">{stat.value}</span>
         </div>
         <div className="flex flex-col min-w-0">
-          <h3 className="text-gray-500 font-bold text-sm lg:text-base font-sora truncate">{stat.label}</h3>
-          <p className="text-gray-400 text-[10px] lg:text-xs mt-0.5 font-medium">Apple Place</p>
-          <div className="mt-2 space-y-1">
-            <p className="text-[11px] lg:text-sm font-bold text-primary-red whitespace-nowrap">• 142 occupied</p>
-            <p className="text-[11px] lg:text-sm font-bold text-NestUP-green whitespace-nowrap">• 20 available</p>
+          <h3 className="text-gray-400 font-bold text-[10px] uppercase tracking-widest font-sora truncate">{stat.label}</h3>
+          <p className="text-[#A34A4A] text-sm lg:text-base mt-0.5 font-bold font-sora">{activeProperty ? activeProperty.name : 'Portfolio View'}</p>
+          <div className="mt-3 space-y-2">
+            <div className="flex items-center gap-2">
+               <span className="w-2 h-2 rounded-full bg-primary-red" />
+               <p className="text-[11px] lg:text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-primary-red">142</span> occupied</p>
+            </div>
+            <div className="flex items-center gap-2">
+               <span className="w-2 h-2 rounded-full bg-NestUP-green" />
+               <p className="text-[11px] lg:text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-NestUP-green">20</span> available</p>
+            </div>
           </div>
         </div>
       </div>

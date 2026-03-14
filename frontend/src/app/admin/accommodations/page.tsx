@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Search, Plus, Home, X } from "lucide-react";
-import { getAccommodations, Accommodation } from "@/services/accommodationService";
+import { getAllAccommodations, Accommodation } from "@/services/accommodationService";
 import PropertyItem from "@/components/admin/PropertyItem";
 import Link from "next/link";
 
@@ -12,7 +12,7 @@ export default function PropertiesPage() {
 
   useEffect(() => {
     // Fetch and show enough items to demo scrolling
-    getAccommodations().then((data: Accommodation[]) => {
+    getAllAccommodations().then((data: Accommodation[]) => {
       setProperties([...data, ...data, ...data, ...data]); // 12 items total
     });
   }, []);

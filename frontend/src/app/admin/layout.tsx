@@ -5,6 +5,8 @@ import Sidebar from "@/components/layout/admin/Sidebar";
 import bgImage from "@/assets/admin/bg-image.png";
 import { Menu } from "lucide-react";
 
+import { PropertyProvider } from "@/context/PropertyContext";
+
 export default function DashboardLayout({
   children,
 }: {
@@ -13,7 +15,8 @@ export default function DashboardLayout({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div 
+    <PropertyProvider>
+      <div 
       className="flex min-h-screen bg-[#FDFCF8] font-geist-sans relative overflow-x-hidden"
       style={{
         backgroundImage: `url(${bgImage.src})`,
@@ -44,6 +47,7 @@ export default function DashboardLayout({
       <main className="flex-1 relative z-10 transition-all duration-300 pt-36 lg:pt-0">
         {children}
       </main>
-    </div>
+      </div>
+    </PropertyProvider>
   );
 }

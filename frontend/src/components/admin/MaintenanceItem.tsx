@@ -2,7 +2,7 @@ import { MaintenanceTask } from "@/services/adminService";
 
 export default function MaintenanceItem({ task }: { task: MaintenanceTask }) {
   return (
-    <div className="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-gray-100 flex items-center justify-between gap-4 mb-3 font-poppins hover:shadow-md transition-shadow">
+    <div className="bg-white rounded-2xl p-3 lg:p-4 shadow-sm border border-gray-100 flex items-center justify-between gap-4 mb-2 font-poppins hover:shadow-md transition-shadow">
       {/* Left side: Room and Issue (Fixed width on desktop) */}
       <div className="lg:w-[25%] shrink-0 min-w-0">
         <h4 className="font-bold text-sm lg:text-base text-primary-red font-sora block truncate">{task.room}</h4>
