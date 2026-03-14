@@ -1,0 +1,8 @@
+{
+  "name": "nestup-system",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ]
+}
