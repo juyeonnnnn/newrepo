@@ -11,6 +11,7 @@ export interface Applicant {
   email: string;
   dateApplied: string;
   appliedFor: string[];
+  property?: string;
 }
 
 export interface MaintenanceTask {
@@ -52,20 +53,23 @@ export const getRecentApplicants = async (): Promise<Applicant[]> => {
       email: 'jdoe@up.edu.ph',
       dateApplied: 'March 5, 2026',
       appliedFor: ['Solo', 'Duo', 'Trio'],
+      property: 'Apple Place',
     },
     {
       id: '2',
-      name: 'John Doe',
-      email: 'jdoe@up.edu.ph',
+      name: 'Maria Santos',
+      email: 'msantos@up.edu.ph',
       dateApplied: 'March 9, 2026',
-      appliedFor: ['Solo', 'Duo', 'Trio'],
+      appliedFor: ['Duo'],
+      property: 'Banana House',
     },
     {
       id: '3',
-      name: 'John Doe',
-      email: 'jdoe@up.edu.ph',
+      name: 'Juan Dela Cruz',
+      email: 'jdc@up.edu.ph',
       dateApplied: 'March 10, 2026',
-      appliedFor: ['Solo', 'Duo', 'Trio'],
+      appliedFor: ['Solo'],
+      property: 'Cherry Dorm',
     },
   ];
 };
