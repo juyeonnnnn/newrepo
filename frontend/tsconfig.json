@@ -14,11 +14,15 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@/backend/": ["../backend"]
+    }
   },
   "include": [
     "next-env.d.ts",
-    "src/**/*.{ts,tsx}"
+    "src/**/*.{ts,tsx}",
+    "../backend/**/*.{ts,tsx}"
   ],
   "exclude": [
     "node_modules",

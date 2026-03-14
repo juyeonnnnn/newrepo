@@ -1,5 +1,9 @@
 {
   "devDependencies": {
+    "@types/node": "^25.5.0",
     "supabase": "^2.78.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.1"
   }
 }
