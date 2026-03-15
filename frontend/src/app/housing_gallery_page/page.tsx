@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FilterIcon, MapPin } from "lucide-react";
 import NavBar from "@/components/ui/nav_bar/NavBar";
 import HousingCard from "@/components/ui/housing_cards/HousingCard";
+import Filter from "@/components/ui/filter_modal/Filter";
 import { sampleDorms } from "@/lib/sample_dorm";
 import backgroundImg from "@/assets/housing_gallery/bg-image.png";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet"; // npm install react-leaflet leaflet
@@ -30,6 +31,9 @@ const createLucidePin = (price: number) =>
   });
 
 export default function Housing_Gallery_Page() {
+
+  const [showFilter, setShowFilter] = React.useState(false); // filter modal state
+
   return (
     <div className="h-screen flex flex-col overflow-hidden">
 
@@ -44,12 +48,13 @@ export default function Housing_Gallery_Page() {
 
         {/* FILTER BUTTON */}
         <div className="p-1 flex justify-end">
-          <Link href="/login">
-            <button className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-blue-to-secondary-blue text-white text-sm font-medium mr-5">
-              <FilterIcon className="w-3 h-3" />
-              Filter
-            </button>
-          </Link>
+          <button
+            onClick={() => setShowFilter(true)}
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-blue-to-secondary-blue text-white text-sm font-medium mr-5"
+          >
+            <FilterIcon className="w-3 h-3" />
+            Filter
+          </button>
         </div>
 
         {/* MAP */}
@@ -105,8 +110,11 @@ export default function Housing_Gallery_Page() {
             ))}
           </div>
         </div>
-
       </div>
+      <Filter
+        open={showFilter}
+        onClose={() => setShowFilter(false)}
+      />
     </div>
   );
 }
