@@ -18,75 +18,76 @@ export default function LoginModal({ onClose }: ModalProps) {
     <div className="fixed inset-0 flex items-center justify-center bg-background/60 backdrop-blur-sm z-50 px-4">
 
         {/* Modal Box */}
-        <div className="flex flex-col w-full h-full max-w-250 max-h-90 bg-white rounded-4xl shadow-xl overflow-hidden">
-
+        <div className="flex flex-col w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl md:rounded-4xl shadow-xl overflow-hidden">
             {/* red tab */}
-            <div className="flex justify-end items-center bg-primary-red h-10 px-6">
+            <div className="flex justify-end items-center bg-primary-red h-10 px-4 md:px-6">
                 {/* Close Button */}
                 <button onClick={onClose} className="cursor-pointer">
                     <Image
                     src={cancel}
                     alt="Close modal"
-                    width={24}
-                    height={24}
+                    width={20}
+                    height={20}
+                    className="md:w-6 md:h-6"
                     priority
                     />
                 </button>
             </div>
             
-            <div className="font-sora font-semibold text-3xl tracking-[-0.02em] text-left px-18 pt-5">
+            <div className="font-sora font-semibold text-2xl md:text-3xl tracking-[-0.02em] text-center md:text-left px-6 md:px-18 pt-6 md:pt-8">
                 Log In or Create an Account
             </div>
 
-            <div className="flex-1 flex justify-center items-center gap-15 px-12">
-                <button 
-                    onClick={() => router.push("/login")}
-                    onMouseEnter={() => setHovered("student")}
-                    onMouseLeave={() => setHovered(null)}
-                    className={`
-                    group flex flex-col items-center justify-center
-                    w-100 h-40 gap-4.25 px-37 py-5
-                    bg-white text-black rounded-[35px] shadow-2xl
-                    cursor-pointer transition-all duration-200 hover:scale-105
-                    hover:bg-NestUP-blue hover:text-white
-                    ${hovered === "manager" ? "blur-[2px]" : ""}
-                `}>
-                    <Icon
-                        icon="mdi:bed"
-                        className="text-NestUP-blue group-hover:text-white"
-                        width={80}
-                        height={80}
-                    />
-                    <div className="font-poppins font-medium text-2xl justify-center">
-                        Student/Resident
-                    </div>
-                </button>
-                
+            <div className="flex-1 overflow-y-auto px-6 py-8 md:px-12 md:py-12">
+                <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12">
+                    <button 
+                        onClick={() => router.push("/login")}
+                        onMouseEnter={() => setHovered("student")}
+                        onMouseLeave={() => setHovered(null)}
+                        className={`
+                        group flex flex-col items-center justify-center
+                        w-full md:w-80 h-48 md:h-64 gap-4 px-4 py-8
+                        bg-white text-black rounded-3xl shadow-xl
+                        cursor-pointer transition-all duration-300 hover:scale-105
+                        hover:bg-NestUP-blue hover:text-white
+                        ${hovered === "manager" ? "md:blur-[2px]" : ""}
+                    `}>
+                        <Icon
+                            icon="mdi:bed"
+                            className="text-NestUP-blue group-hover:text-white transition-colors duration-300"
+                            width={64}
+                            height={64}
+                        />
+                        <div className="font-poppins font-medium text-xl md:text-2xl text-center">
+                            Student/Resident
+                        </div>
+                    </button>
+                    
 
-                <button 
-                    onClick={() => router.push("/login")}
-                    onMouseEnter={() => setHovered("manager")}
-                    onMouseLeave={() => setHovered(null)}
-                    className={`
-                    group flex flex-col items-center justify-center
-                    w-100 h-40 gap-4.25 px-37 py-5
-                    bg-white text-black rounded-[35px] shadow-2xl
-                    cursor-pointer transition-all duration-200 hover:scale-105
-                    hover:bg-NestUP-blue hover:text-white
-                    ${hovered === "student" ? "blur-[2px]" : ""}
-                `}>
-                    <Icon
-                        icon="mdi:home"
-                        className="text-NestUP-blue group-hover:text-white"
-                        width={120}
-                        height={120}
-                    />
-                    <div className="font-poppins font-medium text-2xl justify-center">
-                        Manager/Landlord
-                    </div>
-                </button>
+                    <button 
+                        onClick={() => router.push("/login")}
+                        onMouseEnter={() => setHovered("manager")}
+                        onMouseLeave={() => setHovered(null)}
+                        className={`
+                        group flex flex-col items-center justify-center
+                        w-full md:w-80 h-48 md:h-64 gap-4 px-4 py-8
+                        bg-white text-black rounded-3xl shadow-xl
+                        cursor-pointer transition-all duration-300 hover:scale-105
+                        hover:bg-NestUP-blue hover:text-white
+                        ${hovered === "student" ? "md:blur-[2px]" : ""}
+                    `}>
+                        <Icon
+                            icon="mdi:home"
+                            className="text-NestUP-blue group-hover:text-white transition-colors duration-300"
+                            width={64}
+                            height={64}
+                        />
+                        <div className="font-poppins font-medium text-xl md:text-2xl text-center">
+                            Manager/Landlord
+                        </div>
+                    </button>
+                </div>
             </div>
-
         </div>
 
     </div>
