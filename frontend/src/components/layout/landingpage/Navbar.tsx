@@ -22,7 +22,7 @@ export default function Navbar() {
     return (
         <>
             <nav className="flex w-full h-28.75 px-15 py-8 justify-between items-center bg-background">
-                <Logo /> 
+                <Logo size = "nav" /> 
             
                 <div className="flex items-center gap-4">
 

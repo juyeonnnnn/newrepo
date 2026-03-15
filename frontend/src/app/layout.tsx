@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Sora, Geist, Geist_Mono } from "next/font/google";
+import { Poppins, Sora, Inter, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 // create font
@@ -12,7 +12,13 @@ const poppins = Poppins({
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-  weight: ['600', '700', ], // semibold, bold
+  weight: ['500', '600', '700', ], // semibold, bold
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ['400', '600', '700' ], // normal, semibold, bold
 });
 
 const geist = Geist({
@@ -35,7 +41,7 @@ export const metadata: Metadata = {
 // add variable
 export default function RootLayout({ children, }: { children: React.ReactNode;}) {
   return (
-    <html lang="en" className={`${poppins.variable} ${geistMono.variable} ${geist.variable} ${sora.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${geistMono.variable} ${geist.variable} ${sora.variable} ${inter.variable}`}>
       <body>
         {children}
       </body>

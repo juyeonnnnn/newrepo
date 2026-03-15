@@ -11,42 +11,42 @@ export default function LoginPage() {
     const [view, setView] = useState<"login" | "signup" | "verify">("login")
 
     return (
-    <div className="bg-white min-h-screen flex items-center justify-center">
+    <div className="max-h-screen min-h-screen h-full w-full bg-white flex items-center justify-center">
 
-        <div className="flex flex-row bg-background w-[90%] h-175 rounded-2xl p-10 shadow-2xl gap-8">
+        <div className="max-w-7xl max-h-200 w-full h-full flex flex-row bg-background2 rounded-3xl py-9 px-12 shadow-2xl gap-8">
 
         {/* FORM AREA */}
-        <div className="flex-1 px-20">
+        <div className="flex-1 px-10">
 
             {/* Logo */}
             <div
-                className={`flex items-center mb-10 ${
-                view === "verify" ? "justify-start" : "justify-center"
+                className={`flex items-center mb-6 ${
+                view === "verify" ? "justify-start mt-4" : "justify-center"
                 }`}
             >
-                <Logo />
+                <Logo size = "login" />
             </div>
 
           {/* TOGGLE */}
         {view !== "verify" && (
-            <div className="flex w-full mb-8 border rounded-full overflow-hidden">
+            <div className="flex w-full border-2 border-primary-red rounded-full overflow-hidden">
 
             <button
                 onClick={() => setView("login")}
-                className={`flex-1 py-3 font-sora font-bold transition
+                className={`flex-1 py-3 font-sora font-semibold transition
                 ${view === "login"
                     ? "bg-primary-red text-white"
-                    : "bg-background text-primary-red"}
+                    : "bg-white text-primary-red"}
                 `}>
                     Log In
             </button>
 
             <button
                 onClick={() => setView("signup")}
-                className={`flex-1 py-3 font-sora font-bold transition
+                className={`flex-1 py-3 font-sora font-semibold transition
                 ${view === "signup"
                     ? "bg-primary-red text-white"
-                    : "bg-background text-primary-red"}
+                    : "bg-white text-primary-red"}
                 `}>
                     Sign Up
             </button>

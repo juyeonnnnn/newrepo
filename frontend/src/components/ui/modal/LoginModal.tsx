@@ -18,10 +18,10 @@ export default function LoginModal({ onClose }: ModalProps) {
     <div className="fixed inset-0 flex items-center justify-center bg-background/60 backdrop-blur-sm z-50 px-4">
 
         {/* Modal Box */}
-        <div className="flex flex-col w-full max-w-260 h-150 bg-white rounded-4xl shadow-xl overflow-hidden">
+        <div className="flex flex-col w-full h-full max-w-250 max-h-90 bg-white rounded-4xl shadow-xl overflow-hidden">
 
             {/* red tab */}
-            <div className=" flex justify-end items-center bg-primary-red h-16.25 px-6">
+            <div className="flex justify-end items-center bg-primary-red h-10 px-6">
                 {/* Close Button */}
                 <button onClick={onClose} className="cursor-pointer">
                     <Image
@@ -34,7 +34,7 @@ export default function LoginModal({ onClose }: ModalProps) {
                 </button>
             </div>
             
-            <div className="font-sora font-semibold text-[48px] leading-12 tracking-[-0.02em] text-left px-12 pt-10">
+            <div className="font-sora font-semibold text-3xl tracking-[-0.02em] text-left px-18 pt-5">
                 Log In or Create an Account
             </div>
 
@@ -45,7 +45,7 @@ export default function LoginModal({ onClose }: ModalProps) {
                     onMouseLeave={() => setHovered(null)}
                     className={`
                     group flex flex-col items-center justify-center
-                    w-87.5 h-62.5 gap-4.25 px-37.5 py-5.75
+                    w-100 h-40 gap-4.25 px-37 py-5
                     bg-white text-black rounded-[35px] shadow-2xl
                     cursor-pointer transition-all duration-200 hover:scale-105
                     hover:bg-NestUP-blue hover:text-white
@@ -54,8 +54,8 @@ export default function LoginModal({ onClose }: ModalProps) {
                     <Icon
                         icon="mdi:bed"
                         className="text-NestUP-blue group-hover:text-white"
-                        width={141}
-                        height={141}
+                        width={80}
+                        height={80}
                     />
                     <div className="font-poppins font-medium text-2xl justify-center">
                         Student/Resident
@@ -69,7 +69,7 @@ export default function LoginModal({ onClose }: ModalProps) {
                     onMouseLeave={() => setHovered(null)}
                     className={`
                     group flex flex-col items-center justify-center
-                    w-87.5 h-62.5 gap-4.25 px-37.5 py-5.75
+                    w-100 h-40 gap-4.25 px-37 py-5
                     bg-white text-black rounded-[35px] shadow-2xl
                     cursor-pointer transition-all duration-200 hover:scale-105
                     hover:bg-NestUP-blue hover:text-white
@@ -78,8 +78,8 @@ export default function LoginModal({ onClose }: ModalProps) {
                     <Icon
                         icon="mdi:home"
                         className="text-NestUP-blue group-hover:text-white"
-                        width={141}
-                        height={141}
+                        width={120}
+                        height={120}
                     />
                     <div className="font-poppins font-medium text-2xl justify-center">
                         Manager/Landlord
