@@ -27,7 +27,28 @@ export interface DormApplicationAnalytics {
 }
 
 /**
- * Retrieve applications with related property and student/user info.
+ * Function: getApplications
+ * Domain: services/applications
+ * Purpose:
+ *   Retrieve application records from the applications table based on the
+ *   optional filters provided by the caller.
+ * 
+ * Inputs:
+ *   - filters: ApplicationFilters - Optional filter object used to narrow down
+ *     results by student number, property ID, application status, or application date.
+ * 
+ * Returns:
+ *   Promise<any[]> - A promise that resolves to an array of matching application
+ *   records. Returns an empty array if no records match.
+ * 
+ * Notes:
+ *   - All filters are optional and only applied when present.
+ *   - Uses exact-match filtering through Supabase query builders.
+ *   - Throws the raw Supabase error if the fetch operation fails.
+ *   - Frontend can safely assume the return value is always an array.
+ * 
+ * Example usage:
+ *   const result = await getApplications({ property_id, application_status })
  */
 export async function getApplications(
   filters: ApplicationFilters = {}
@@ -66,6 +87,33 @@ export async function getApplications(
   return data ?? []
 }
 
+/**
+ * Function: getApplicationsByManager
+ * Domain: services/applications
+ * Purpose:
+ *   Retrieve all applications associated with the properties managed by a
+ *   specific user by first resolving their property assignments from property_admins.
+ * 
+ * Inputs:
+ *   - userId: string - The user ID of the manager whose assigned property
+ *     applications should be fetched.
+ * 
+ * Returns:
+ *   Promise<any[]> - A promise that resolves to a flattened array of applications
+ *   belonging to all properties assigned to the manager. Returns an empty array
+ *   if the manager has no assigned properties.
+ * 
+ * Notes:
+ *   - Requires a valid user ID that exists in the property_admins table.
+ *   - Fetches property IDs first, then reuses getApplications for each property.
+ *   - Throws the raw Supabase error if property assignment lookup fails.
+ *   - Frontend should expect an empty array when the manager has no managed properties.
+ *   - Useful for role-based dashboards where managers only view applications
+ *     tied to their assigned dorms or properties.
+ * 
+ * Example usage:
+ *   const result = await getApplicationsByManager(userId)
+ */
 export async function getApplicationsByManager(userId: string) {
   const supabase = supabaseServer
 
@@ -89,6 +137,32 @@ export async function getApplicationsByManager(userId: string) {
   return results.flat()
 }
 
+/**
+ * Function: updateApplicationStatus
+ * Domain: services/applications
+ * Purpose:
+ *   Update the application_status field of a specific application record.
+ * 
+ * Inputs:
+ *   - applicationId: string - The unique ID of the application to update.
+ *   - applicationStatus: string - The new status value to assign to the application.
+ * 
+ * Returns:
+ *   Promise<void> - Resolves when the application status update succeeds.
+ * 
+ * Notes:
+ *   - Requires a valid application ID that exists in the applications table.
+ *   - No internal validation is performed on the applicationStatus value, so
+ *     frontend should only send allowed status values.
+ *   - Logs the original Supabase error to the console before throwing a generic error.
+ *   - Throws a generic Error with the message "Failed to update application status"
+ *     when the update operation fails.
+ *   - Useful for manager/admin review workflows where application status changes
+ *     are triggered from UI actions.
+ * 
+ * Example usage:
+ *   const result = await updateApplicationStatus(applicationId, applicationStatus)
+ */
 export async function updateApplicationStatus(
   applicationId: string,
   applicationStatus: string
@@ -106,6 +180,35 @@ export async function updateApplicationStatus(
   }
 }
 
+/**
+ * Function: getApplicationsPerDormAnalytics
+ * Domain: services/applications
+ * Purpose:
+ *   Generate per-dorm analytics by counting how many applications are associated
+ *   with each property and returning the related property details together with
+ *   the computed application count.
+ * 
+ * Inputs:
+ *   - None
+ * 
+ * Returns:
+ *   Promise<DormApplicationAnalytics[]> - A promise that resolves to an array
+ *   of dorm/property analytics objects sorted by descending application count.
+ * 
+ * Notes:
+ *   - Fetches applications together with related property data from the properties table.
+ *   - Skips rows where related property details are missing.
+ *   - Converts numeric-like property fields such as price_range, longitude, and latitude
+ *     into numbers before returning them.
+ *   - Throws a generic Error with the message
+ *     "Failed to fetch applications per dorm analytics" if the query fails.
+ *   - Frontend can use this for charts, ranking cards, heatmaps, or dorm demand summaries.
+ *   - No additional permissions are enforced in this function; access control should be
+ *     handled by the calling layer or database policies if needed.
+ * 
+ * Example usage:
+ *   const result = await getApplicationsPerDormAnalytics()
+ */
 export async function getApplicationsPerDormAnalytics(): Promise<DormApplicationAnalytics[]> {
   const supabase = supabaseServer
 
