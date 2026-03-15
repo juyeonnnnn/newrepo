@@ -1,3 +1,4 @@
+import { supabaseServer } from "@/lib/supabase/server" // to initialize server and client in /lib/supabase folder
 import { supabase } from "../../utils/supabase"
 import { Property, PropertyFilters } from "../../type/property"
 
