@@ -1,4 +1,4 @@
-import { supabaseServer } from "@/lib/supabase/server" // to initialize server and client in /lib/supabase folder
+import { supabase } from "@/lib/supabase/server" // to initialize server and client in /lib/supabase folder
 import { Property, PropertyFilters } from "../../type/property"
 
 // Domain / File: services/dorms/dormActions.ts
@@ -19,9 +19,9 @@ export async function getDormListings(
   filters: PropertyFilters = {}
 ): Promise<Property[]> {
 
-  const supabase = await supabaseServer
+  const supabaseQ = await supabase
 
-  let query = supabase
+  let query = supabaseQ
     .from("property")
     .select(`
       property_id,
@@ -70,8 +70,6 @@ export async function getDormListings(
 // const results = await searchDorms("Quezon City")
 
 export async function searchDorms(query: string): Promise<Property[]> {
-
-  const supabase = await supabaseServer
 
   if (!query.trim()) return []
 
